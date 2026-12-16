@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecturas</title>
+<meta name="description" content="Hipóteses clínico-científicas em forma de mapa interativo, com o nível de evidência de cada elo e referências com DOI.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181b;--mute:#5d6168;--line:#dcdde1;--band:#f3f1ed;--b:#1766d1;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--b:#6aa8ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:18px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.top{padding-block:32px 22px}
+.top h1{font-size:clamp(36px,6vw,56px)}
+.lede{font-size:17px;max-width:62ch;margin-top:12px}
+.band{background:var(--band);border-block:1px solid var(--line);padding-block:22px 28px}
+.cjs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@media(min-width:760px){.cjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cj a{display:flex;flex-direction:column;gap:8px;height:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;color:inherit;text-decoration:none;transition:border-color .2s}
+.cj a:hover{border-color:var(--b)}
+.tema{font:650 12px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.cj h2{font-size:clamp(22px,2.6vw,26px)}
+.res{color:var(--mute)}
+.abre{margin-top:auto;padding-top:6px;color:var(--b);font-weight:600}
+.foot{font-size:14px;color:var(--mute);padding-block:22px 40px}.foot p{max-width:80ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<h1>Conjecturas</h1>
+<p class="lede">Hipóteses e métodos em forma de mapa interativo. Toque nas estruturas para ver a função, os circuitos e o nível de evidência de cada elo, com as referências.</p>
+</header>
+<main class="band">
+<div class="wrap">
+<ul class="cjs">
+<!-- Para acrescentar uma conjectura, copie um bloco <li class="cj"> inteiro e troque a pasta, o tema, o título, o resumo e a data. -->
+<li class="cj"><a href="lc-fluxo-demencia/lc-fluxo-demencia.html">
+<span class="tema">Locus coeruleus · dez/2026</span>
+<h2>Locus coeruleus: do fluxo sanguíneo à demência</h2>
+<p class="res">Queda de fluxo no tronco, disfunção do locus coeruleus e desmodulação noradrenérgica explicariam hipersensibilidade, hiper-reatividade, apatia, fungar, arrotar, soluçar e apneia do sono, com alças que retroalimentam a demência.</p>
+<span class="abre">Abrir conjectura →</span>
+</a></li>
+<li class="cj"><a href="toc-locus-coeruleus/toc-locus-coeruleus.html">
+<span class="tema">Locus coeruleus · dez/2026</span>
+<h2>Circuitos do TOC e o locus coeruleus</h2>
+<p class="res">Os cinco laços córtico-estriado-tálamo-corticais do transtorno obsessivo-compulsivo e onde o locus coeruleus poderia entrar, do freio motor aos dados contra.</p>
+<span class="abre">Abrir conjectura →</span>
+</a></li>
+<li class="cj"><a href="termografia-setup/termografia-setup.html">
+<span class="tema">Método · dez/2026</span>
+<h2>Termografia: o setup da pesquisa e por que ela importa agora</h2>
+<p class="res">O corte lateral da cabine ProPOM, peça por peça, a cadeia que leva da radiação da pele ao número gravado, a sequência da coleta passo a passo e os vieses que cada parte do setup existe para controlar.</p>
+<span class="abre">Abrir página →</span>
+</a></li>
+</ul>
+</div>
+</main>
+<footer class="wrap foot">
+<p>Rachel Ingrid Pereira da Rocha Jannuzzi. Material de estudo, não orientação clínica. Todas as páginas funcionam offline.</p>
+</footer>
+</body>
+</html>

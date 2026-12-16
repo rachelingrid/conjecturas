@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locus coeruleus: do fluxo sanguíneo à demência</title>
+<meta name="claude:search" content="Mapa interativo em duas vistas, encéfalo e tronco com vias aéreas, de uma conjectura: a queda de fluxo no tronco leva o locus coeruleus à disfunção, e a desmodulação noradrenérgica explicaria hipersensibilidade, hiper-reatividade, apatia, fungar, arrotar, soluçar e apneia do sono, com quatro alças que retroalimentam a demência. Circuitos animados, nível de evidência e referências com DOI.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181b;--mute:#5d6168;--line:#dcdde1;--band:#f3f1ed;--brain:#fbfaf8;--edge:#b5afa6;--a:#c2570c;--at:#fde4d1;--b:#1766d1;--v:#c62828;--k:#6d3fb0;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff9b54;--at:#4a2814;--b:#6aa8ff;--v:#ff6b6b;--k:#b892ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff9b54;--at:#4a2814;--b:#6aa8ff;--v:#ff6b6b;--k:#b892ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:18px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.rf{color:var(--mute);text-decoration:none;font-size:.85em}
+.ev{font:600 13px/1.4 var(--sans);padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.ev-moderada{border-color:var(--b);color:var(--b)}.ev-contra{border-color:var(--a);color:var(--a)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+<style>.top{padding-block:24px 18px}.top h1{font-size:clamp(32px,5.4vw,50px);max-width:28ch}.lede{font-size:17px;max-width:66ch;margin-top:12px}.eyebrow{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}.volta{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;color:var(--b);text-decoration:none;font-size:15px}.volta[hidden]{display:none}</style>
+<a class="volta" id="volta" href="../index.html" hidden>← Todas as conjecturas</a>
+<p class="eyebrow">Conjectura</p>
+<h1>Locus coeruleus: do fluxo sanguíneo à demência</h1>
+<p class="lede">Quando o sangue que chega ao tronco falha, o locus coeruleus entra em disfunção. A desmodulação noradrenérgica explicaria cinco sintomas de abertura, e quatro alças devolveriam o dano ao encéfalo como demência.</p>
+</header>
+
+<section class="band">
+<style>
+.band{background:var(--band);border-block:1px solid var(--line);padding-block:16px 22px}
+.app{display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:14px}}
+@media(max-width:600px){#map{width:calc(100% + 36px);margin-inline:-18px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+.sa{background:var(--at);border:2px solid var(--a)}.sb{border:3px solid var(--b)}.sab{background:var(--at);border:3px solid var(--b)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}.chip{font-size:14.5px;padding:0 13px}}
+.cg{flex:none;align-self:center;font:650 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 2px 0 6px}
+.cg:first-child{padding-left:0}
+.chip{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1.5px var(--a)}
+.chip.b[aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1.5px var(--b)}
+.chip.v[aria-pressed=true]{border-color:var(--v);box-shadow:inset 0 0 0 1.5px var(--v)}
+.chip.k[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
+#map{width:100%;height:auto;max-height:72vh;display:block;margin-inline:auto}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}.hint[hidden]{display:none}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.ln{width:26px;height:0;border-top:3px solid;flex:none}
+.ln.v{border-color:var(--v)}.ln.b{border-color:var(--b)}.ln.a{border-color:var(--a)}.ln.k{border-top-style:dashed;border-color:var(--k)}.ln.i{border-top-style:dotted;border-color:var(--mute)}
+.cx,.cb,.bs{fill:var(--brain);stroke:var(--edge);stroke-width:2}
+.su,.fol{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.55}
+.v4{fill:var(--band);stroke:var(--edge);stroke-width:1.2}
+.cc{fill:var(--line);stroke:var(--edge);stroke-width:1}
+.body{fill:none;stroke:var(--edge);stroke-width:2;opacity:.75}
+.tb1{fill:none;stroke:var(--edge);stroke-width:18;stroke-linecap:round;opacity:.6}
+.tb2{fill:none;stroke:var(--brain);stroke-width:13;stroke-linecap:round}
+.nv{fill:none;stroke:var(--edge);stroke-width:1.7}
+.nvl{font:italic 17px var(--serif);fill:var(--mute);text-anchor:middle;pointer-events:none}
+.s{fill:var(--brain);stroke:var(--edge);stroke-width:2;cursor:pointer;transition:opacity .25s}
+.s[data-a]{fill:var(--at);stroke:var(--a)}
+.s[data-b]{stroke:var(--b);stroke-width:4}
+.s[data-b]:not([data-a]){fill:var(--b)}
+.s.art{fill:none;stroke:var(--v);stroke-width:5;stroke-linecap:round}
+.s.art .br{stroke-width:2.4}
+.deep{stroke-dasharray:6 4}
+.dim{opacity:.15}
+.s.sel{stroke-width:5.5;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.35}}
+.lb{font:600 24px var(--sans);fill:var(--ink);text-anchor:middle;cursor:pointer;paint-order:stroke;stroke:var(--brain);stroke-width:5px;stroke-linejoin:round;transition:opacity .25s}
+.lbb{fill:var(--b);font-weight:800}
+.st{text-anchor:start}.en{text-anchor:end}
+.lm{font:italic 22px var(--serif);fill:var(--mute);text-anchor:middle;pointer-events:none}
+.lm.sm{font-size:19px}
+.ld{stroke:var(--mute);stroke-width:1.3;fill:none;transition:opacity .25s}
+.hit{fill:transparent;cursor:pointer}
+.hitl{fill:none;stroke:transparent;stroke-width:24;cursor:pointer;pointer-events:stroke}
+.ar{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 7;animation:flow 1.1s linear infinite;pointer-events:none}
+.ar.i{stroke-dasharray:2 6}
+.ar.a{stroke:var(--a)}.ar.b{stroke:var(--b)}.ar.v{stroke:var(--v)}
+.ar.k{stroke:var(--k);stroke-dasharray:16 6;animation-name:flowk}
+.ma{fill:var(--a)}.mb{fill:var(--b)}.mv{fill:var(--v)}.mk{fill:var(--k)}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes flowk{to{stroke-dashoffset:-44}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:clamp(24px,3vw,30px)}
+.card h3{font:650 15px/1.3 var(--sans);margin:16px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tipo{font-size:14px;color:var(--mute);margin-bottom:4px}
+.sig,.cam{color:var(--mute);margin-top:4px}
+.lead2{margin-top:8px}
+.ha::before,.hb::before{content:"";width:12px;height:12px;border-radius:50%;flex:none}
+.ha::before{background:var(--at);border:2px solid var(--a)}.hb::before{border:3px solid var(--b)}
+.fonte{font-size:14px;color:var(--mute);margin-top:14px}
+.fonte a{color:var(--b)}
+.lnk{margin-top:14px;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px;cursor:pointer}
+.nota{margin-top:12px;font-size:15px}
+.ov{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.ov li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ov .cam{margin:0;font-size:14px}
+.bx{display:flex;flex-wrap:wrap;gap:8px}
+.seq{margin-top:10px}
+.seqgo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.seqgo[hidden]{display:none}
+.card .seqgo{margin-top:14px}
+.seqgo svg,.sb svg{width:16px;height:16px;fill:currentColor;flex:none}
+.seqon{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}
+.seqtop{display:flex;align-items:center;gap:6px}
+.sb{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;flex:none}
+.sb:disabled{opacity:.35;cursor:default}
+.sct{flex:1;font-size:14px;color:var(--mute);padding-left:4px}
+.sbar{height:4px;background:var(--line);border-radius:2px;margin:8px 0 7px;overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.scap{font-size:15px}
+.ar.sq{animation:flow 1.1s linear infinite,show .5s ease-out both;animation-delay:0s,var(--d)}
+.ar.k.sq{animation:flowk 1.1s linear infinite,show .5s ease-out both;animation-delay:0s,var(--d)}
+.ar.tr{opacity:.22;animation:none;stroke-width:2.4}
+@keyframes show{from{opacity:0}}
+.fadein{animation:show .45s ease-out}
+.hc::before,.he::before{flex:none;font:700 15px/1 var(--sans)}
+.hc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.he::before{content:"→"}
+.evl{margin-top:12px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+<div class="wrap app">
+<div class="mapcol">
+<div class="ctl">
+<div class="seg" role="group" aria-label="Vista"><button data-v="enc">Encéfalo</button><button data-v="tro">Tronco e vias aéreas</button></div>
+<div class="seg" role="group" aria-label="Destacar"><button data-m="tudo">Tudo</button><button data-m="a"><i class="sw sa"></i>Sintomas</button><button data-m="b"><i class="sw sb"></i>LC</button><button data-m="ab"><i class="sw sab"></i>Os dois</button></div>
+</div>
+<div class="chips" role="group" aria-label="Circuitos">
+<span class="cg">Mecanismo</span>
+<button class="chip v" data-c="perf">Fluxo → LC</button>
+<span class="cg">Sintomas</span>
+<button class="chip" data-c="hs">Hipersensibilidade</button>
+<button class="chip" data-c="hr">Hiper-reatividade</button>
+<button class="chip" data-c="ap">Apatia</button>
+<button class="chip" data-c="apn">Apneia do sono</button>
+<span class="cg">Perseveração</span>
+<button class="chip" data-c="fu">Fungar</button>
+<button class="chip" data-c="ar">Arrotar</button>
+<button class="chip" data-c="so">Soluçar</button>
+<span class="cg">Retroalimentação</span>
+<button class="chip k" data-c="dem">Demência</button>
+</div>
+<svg id="map" viewBox="0 0 640 520" aria-label="Mapa com estruturas clicáveis">
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="ma" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mb" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mv" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+
+<g id="v-enc">
+<ellipse class="cb" cx="548" cy="374" rx="82" ry="54"/>
+<path class="fol" d="M480 364Q548 344 622 364M476 382Q548 362 626 384M484 402Q548 386 614 404"/>
+<path class="cx" d="M236 304C232 330 252 352 290 358C330 364 372 360 398 346L402 312C362 300 290 300 236 304Z"/>
+<path class="bs" d="M404 290L462 290C468 306 467 322 462 330C474 350 474 378 462 388C458 412 456 448 452 500L418 500C416 450 414 414 410 390C392 378 388 350 398 334C400 318 401 304 404 290Z"/>
+<path class="v4" d="M466 336L494 357L466 380Z"/>
+<path class="cx" d="M72 248C64 165 125 98 215 74C295 52 385 50 455 66C535 86 588 145 596 222C602 268 582 302 545 310C520 314 495 306 470 298C450 292 428 290 410 290L330 292C298 294 270 300 246 306C196 318 140 314 106 298C86 288 74 270 72 248Z"/>
+<path class="su" d="M160 176C200 134 275 112 360 110C430 110 488 126 518 152M505 128C520 175 538 225 546 300M546 290C566 282 584 268 594 252"/>
+<path class="cc" d="M204 206C204 170 262 142 345 140C420 138 475 158 480 192C482 210 466 214 456 204C444 184 404 172 345 172C282 172 246 190 238 208C230 226 206 226 204 206Z"/>
+<text class="lm" x="352" y="163">corpo caloso</text>
+<ellipse class="s" data-id="cpf" cx="146" cy="222" rx="54" ry="44"/>
+<path class="s" data-id="cca" d="M196 214C186 158 236 116 318 106L326 132C262 142 226 176 226 214Z"/>
+<ellipse class="s deep" data-id="tal" cx="400" cy="228" rx="40" ry="23"/>
+<ellipse class="s deep" data-id="ev" cx="282" cy="268" rx="15" ry="10"/>
+<ellipse class="s deep" data-id="amg" cx="296" cy="330" rx="16" ry="11"/>
+<ellipse class="s deep" data-id="hip" cx="354" cy="338" rx="30" ry="9" transform="rotate(-8 354 338)"/>
+<ellipse class="s" data-id="bo" cx="182" cy="324" rx="22" ry="6"/>
+<ellipse class="s" data-id="cdm" cx="444" cy="482" rx="6" ry="12"/>
+<g class="s art" data-id="bas">
+<path d="M410 500C408 460 406 422 400 398C382 388 376 358 386 338C390 322 392 306 394 292C410 280 460 276 506 268"/>
+<path class="br" d="M393 304C424 306 470 314 512 322M386 346L428 346M388 368L432 362"/>
+</g>
+<ellipse class="s" data-id="lc" cx="456" cy="346" rx="8" ry="6"/>
+<rect class="s" data-id="ins" x="254" y="450" width="128" height="44" rx="22"/>
+<rect class="s" data-id="gli" x="42" y="378" width="156" height="44" rx="22"/>
+<rect class="s" data-id="dem" x="62" y="454" width="136" height="44" rx="22"/>
+<rect class="s" data-id="hipx" x="507" y="454" width="118" height="44" rx="22"/>
+<path class="hitl" data-h="bas" d="M410 500C408 460 406 422 400 398C382 388 376 358 386 338C390 322 392 306 394 292"/>
+<circle class="hit" data-h="ev" cx="282" cy="268" r="16"/>
+<circle class="hit" data-h="amg" cx="296" cy="330" r="17"/>
+<ellipse class="hit" data-h="bo" cx="182" cy="324" rx="26" ry="14"/>
+<circle class="hit" data-h="cdm" cx="444" cy="482" r="16"/>
+<circle class="hit" data-h="lc" cx="458" cy="346" r="15"/>
+<text class="lb" data-l="cpf" x="146" y="230">CPF</text>
+<text class="lb" data-l="cca" x="244" y="161">CCA</text>
+<text class="lb" data-l="tal" x="400" y="236">Tál</text>
+<path class="ld" data-l="ev" d="M270 275L258 287"/>
+<text class="lb en" data-l="ev" x="256" y="303">EV</text>
+<text class="lb en" data-l="amg" x="276" y="338">Amg</text>
+<text class="lb" data-l="hip" x="354" y="366">Hip</text>
+<path class="ld" data-l="bo" d="M182 331L182 342"/>
+<text class="lb" data-l="bo" x="182" y="364">BO</text>
+<text class="lb st" data-l="cdm" x="462" y="492">CD</text>
+<path class="ld" data-l="bas" d="M396 414L382 416"/>
+<text class="lb en" data-l="bas" x="378" y="424">Basilar</text>
+<path class="ld" data-l="lc" d="M465 350L484 360"/>
+<text class="lb lbb st" data-l="lc" x="487" y="371">LC</text>
+<text class="lb" data-l="ins" x="318" y="480">Insultos</text>
+<text class="lb" data-l="gli" x="120" y="408">Glinfático</text>
+<text class="lb" data-l="dem" x="130" y="484">Demência</text>
+<text class="lb" data-l="hipx" x="566" y="484">Hipóxia</text>
+<text class="lm" x="566" y="418">cerebelo</text>
+</g>
+
+<g id="v-tro" style="display:none">
+<path class="body" d="M168 10C116 10 76 34 70 70C68 82 62 92 50 104C56 110 62 112 68 113C68 121 66 127 70 133C66 141 68 147 74 151C76 167 86 177 104 179C118 181 128 193 132 211L138 240"/>
+<path class="tb1" d="M72 100C110 94 150 92 176 98C188 104 190 130 190 160C192 200 196 230 200 260C202 300 204 340 206 372"/>
+<path class="tb2" d="M72 100C110 94 150 92 176 98C188 104 190 130 190 160C192 200 196 230 200 260C202 300 204 340 206 372"/>
+<path class="nv" d="M418 184C340 168 200 114 76 104"/>
+<path class="nv" d="M448 306C360 292 240 196 178 162"/>
+<path class="nv" d="M446 262C380 266 300 258 214 252M300 260C272 300 254 360 252 430"/>
+<path class="nv" d="M468 434C400 432 340 424 300 414"/>
+<text class="nvl" x="372" y="254">nervo vago</text>
+<text class="nvl" x="408" y="478">nervo frênico</text>
+<ellipse class="cb" cx="592" cy="150" rx="46" ry="84"/>
+<path class="fol" d="M552 110Q592 96 636 110M548 140Q592 126 638 142M552 170Q592 158 636 174M558 200Q592 190 630 204"/>
+<path class="v4" d="M526 66L556 150L526 236Z"/>
+<path class="bs" d="M446 18L520 18C522 60 528 140 526 190C524 240 524 290 510 330L508 512L466 512L462 330C452 300 446 250 446 206C440 196 420 186 412 160C400 124 410 84 432 60C440 50 444 34 446 18Z"/>
+<text class="lm sm" x="474" y="132">ponte</text>
+<text class="lm sm" x="490" y="211">bulbo</text>
+<text class="lm sm st" x="520" y="392">medula</text>
+<text class="lm sm" x="596" y="156">cerebelo</text>
+<path class="s" data-id="diaf" d="M104 440C150 396 330 396 376 440L376 452C330 410 150 410 104 452Z"/>
+<path class="s" data-id="est" d="M250 434C232 440 204 446 190 468C180 490 198 510 234 510C282 508 330 488 340 462C346 444 328 432 304 436C290 438 272 438 258 432Z"/>
+<path class="s" data-id="esof" d="M210 238C216 290 224 350 234 404L244 436L258 432L248 402C238 348 230 288 224 236Z"/>
+<path class="s" data-id="lingua" d="M80 148C90 124 140 112 168 122C182 128 186 150 178 172C166 186 120 186 96 176C84 170 78 160 80 148Z"/>
+<ellipse class="s" data-id="narina" cx="62" cy="104" rx="13" ry="8" transform="rotate(-25 62 104)"/>
+<ellipse class="s" data-id="bo" cx="124" cy="64" rx="22" ry="6"/>
+<ellipse class="s" data-id="glote" cx="200" cy="250" rx="12" ry="6"/>
+<ellipse class="s" data-id="lc" cx="512" cy="74" rx="9" ry="7"/>
+<ellipse class="s" data-id="vii" cx="452" cy="178" rx="12" ry="8"/>
+<ellipse class="s" data-id="prebotc" cx="464" cy="236" rx="13" ry="9"/>
+<ellipse class="s" data-id="na" cx="476" cy="268" rx="7" ry="14"/>
+<ellipse class="s" data-id="nts" cx="514" cy="244" rx="8" ry="16"/>
+<ellipse class="s" data-id="dmv" cx="500" cy="282" rx="7" ry="12"/>
+<ellipse class="s" data-id="xii" cx="490" cy="314" rx="9" ry="9"/>
+<ellipse class="s" data-id="fren" cx="476" cy="432" rx="7" ry="22"/>
+<rect class="s" data-id="cpf" x="265" y="12" width="70" height="44" rx="22"/>
+<rect class="s" data-id="hipx" x="45" y="296" width="118" height="44" rx="22"/>
+<path class="hitl" data-h="esof" d="M217 238C223 290 231 350 241 404L251 434"/>
+<path class="hitl" data-h="diaf" d="M104 446C150 403 330 403 376 446"/>
+<circle class="hit" data-h="narina" cx="62" cy="104" r="16"/>
+<ellipse class="hit" data-h="bo" cx="124" cy="64" rx="26" ry="14"/>
+<ellipse class="hit" data-h="glote" cx="200" cy="250" rx="18" ry="13"/>
+<circle class="hit" data-h="lc" cx="512" cy="74" r="14"/>
+<circle class="hit" data-h="vii" cx="452" cy="178" r="14"/>
+<circle class="hit" data-h="prebotc" cx="464" cy="236" r="13"/>
+<circle class="hit" data-h="na" cx="476" cy="268" r="12"/>
+<circle class="hit" data-h="nts" cx="514" cy="244" r="13"/>
+<circle class="hit" data-h="dmv" cx="500" cy="282" r="12"/>
+<circle class="hit" data-h="xii" cx="490" cy="314" r="13"/>
+<rect class="hit" data-h="fren" x="464" y="406" width="24" height="52"/>
+<path class="ld" data-l="lc" d="M519 68L530 56"/>
+<text class="lb lbb st" data-l="lc" x="532" y="52">LC</text>
+<text class="lb en" data-l="vii" x="410" y="168">VII</text>
+<text class="lb en" data-l="prebotc" x="442" y="232">preBötC</text>
+<text class="lb en" data-l="na" x="462" y="278">NA</text>
+<text class="lb st" data-l="nts" x="532" y="252">NTS</text>
+<text class="lb st" data-l="dmv" x="522" y="292">DMV</text>
+<text class="lb st" data-l="xii" x="514" y="326">XII</text>
+<path class="ld" data-l="fren" d="M484 440L513 444"/>
+<text class="lb st" data-l="fren" x="516" y="452">Frênico</text>
+<text class="lb" data-l="cpf" x="300" y="42">CPF</text>
+<text class="lb" data-l="hipx" x="104" y="326">Hipóxia</text>
+<path class="ld" data-l="narina" d="M54 96L45 74"/>
+<text class="lb" data-l="narina" x="42" y="66">Narina</text>
+<text class="lb" data-l="bo" x="124" y="50">BO</text>
+<text class="lb" data-l="lingua" x="130" y="162">Língua</text>
+<text class="lb en" data-l="glote" x="182" y="258">Glote</text>
+<text class="lb st" data-l="esof" x="262" y="352">Esôfago</text>
+<text class="lb" data-l="diaf" x="150" y="404">Diafragma</text>
+<text class="lb" data-l="est" x="266" y="482">Estômago</text>
+</g>
+<g id="arrows"></g>
+</svg>
+<div class="seq" id="seq">
+<button class="seqgo" id="seqgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Sequência de causa e efeito</button>
+<div class="seqon" id="seqon" hidden>
+<div class="seqtop">
+<button class="sb" id="sprev" aria-label="Passo anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5 1.2-1.2L7.4 8l4.3-4.3z"/></svg></button>
+<button class="sb" id="splay" aria-label="Pausar"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="splayi" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+<button class="sb" id="snext" aria-label="Próximo passo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5-1.2-1.2L8.6 8 4.3 3.7z"/></svg></button>
+<span class="sct" id="sct"></span>
+<button class="sb" id="sx" aria-label="Sair da sequência"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 2.6 8 6.8l4.2-4.2 1.2 1.2L9.2 8l4.2 4.2-1.2 1.2L8 9.2l-4.2 4.2-1.2-1.2L6.8 8 2.6 3.8z"/></svg></button>
+</div>
+<div class="sbar"><i id="sfill"></i></div>
+<p class="scap" id="scap"></p>
+</div>
+</div>
+<p class="hint" id="hint">Toque numa estrutura ou na sigla. Contorno tracejado: estrutura profunda, projetada na superfície. Na vista do tronco, o tronco aparece ampliado à direita e os efetores à esquerda.</p>
+<div class="lg" aria-label="Legenda das setas"><span><i class="ln v"></i>fluxo de sangue</span><span><i class="ln b"></i>projeção do LC</span><span><i class="ln a"></i>via do sintoma</span><span><i class="ln k"></i>retroalimentação</span><span><i class="ln i"></i>aferência</span></div>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+</section>
+
+<section class="wrap pontes">
+<style>.pontes{padding-block:34px 10px}.pontes h2{font-size:clamp(26px,3.6vw,36px)}.sub{color:var(--mute);margin-top:8px;max-width:64ch}.pontes ol{list-style:none;padding:0;margin:18px 0 0}.pontes li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}.pontes li>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.pontes b{font:600 19px/1.25 var(--serif)}.pontes p{max-width:70ch}@media(max-width:640px){.pontes li{grid-template-columns:minmax(0,1fr)}}</style>
+<h2>Os elos da conjectura</h2>
+<p class="sub">Dez elos, do mais sólido à lacuna. Hipótese quer dizer inferência a partir de achados separados, não achado direto.</p>
+<ol>
+<li><div><b>Apneia e tônus da língua</b><span class="ev ev-moderada">Moderada</span></div><p>O tônus do genioglosso depende de noradrenalina: em ratos, retirá-la explica a queda de atividade do hipoglosso num estado semelhante ao sono REM <a class="rf" href="#r27">[27]</a>. Em pessoas com apneia, atomoxetina com oxibutinina reduziu muito a gravidade numa única noite <a class="rf" href="#r28">[28]</a>.</p></li>
+<li><div><b>A apneia volta para o LC</b><span class="ev ev-moderada">Moderada</span></div><p>Em camundongos, seis meses de hipóxia e reoxigenação mataram 40% dos neurônios catecolaminérgicos da vigília <a class="rf" href="#r30">[30]</a>. Em mulheres idosas, a hipóxia noturna, e não a fragmentação do sono, previu comprometimento cognitivo ou demência <a class="rf" href="#r31">[31]</a>.</p></li>
+<li><div><b>Apatia</b><span class="ev ev-moderada">Moderada</span></div><p>Na doença de Alzheimer, drogas noradrenérgicas melhoraram a apatia numa metanálise de 8 ensaios <a class="rf" href="#r17">[17]</a>, e o metilfenidato reduziu a apatia num ensaio com 200 pacientes <a class="rf" href="#r18">[18]</a>. A rede da apatia tem centro no cingulado anterior e no estriado ventral <a class="rf" href="#r16">[16]</a>.</p></li>
+<li><div><b>Hipersensibilidade</b><span class="ev ev-moderada">Moderada</span></div><p>O LC freia a dor no corno dorsal <a class="rf" href="#r12">[12]</a> e, depois de lesão, pode passar a facilitá-la <a class="rf" href="#r11">[11]</a>. Nos demais sentidos, a noradrenalina ajusta a relação sinal-ruído <a class="rf" href="#r13">[13]</a>. Os dados de dor vêm de animais.</p></li>
+<li><div><b>Limpeza e inflamação</b><span class="ev ev-moderada">Moderada</span></div><p>Em camundongos, o LC bombeia o líquor glinfático no sono <a class="rf" href="#r32">[32]</a> e mantém a microglia removendo amiloide <a class="rf" href="#r33">[33]</a>. Em humanos, a tau aparece primeiro no LC <a class="rf" href="#r34">[34]</a>.</p></li>
+<li><div><b>Hiper-reatividade</b><span class="ev">Indireta</span></div><p>Com a perda de neurônios, os que sobram no LC compensam <a class="rf" href="#r10">[10]</a>, e noradrenalina alta desliga o córtex pré-frontal e fortalece a amígdala <a class="rf" href="#r14">[14]</a>. A prazosina melhorou a agitação num piloto com 22 pacientes com doença de Alzheimer <a class="rf" href="#r15">[15]</a>.</p></li>
+<li><div><b>Long COVID e tronco</b><span class="ev">Indireta</span></div><p>O PET mostra hipometabolismo que chega ao tronco e ao cerebelo <a class="rf" href="#r5">[5]</a>, e a RM de 7 T mostra alterações no bulbo, na ponte e no mesencéfalo de sobreviventes hospitalizados <a class="rf" href="#r7">[7]</a>. No LC, só encontrei um resumo de congresso pequeno, com diferença localizada <a class="rf" href="#r8">[8]</a>.</p></li>
+<li><div><b>Fluxo e vulnerabilidade do LC</b><span class="ev">Hipótese</span></div><p>O LC fica em território de ramos da basilar e da cerebelar superior <a class="rf" href="#r1">[1]</a>, gasta muito para disparar <a class="rf" href="#r2">[2]</a> e é exposto a toxinas e infecções <a class="rf" href="#r3">[3]</a>. Que a queda de fluxo seja o gatilho é a aposta desta conjectura.</p></li>
+<li><div><b>Perseveração orofaríngea</b><span class="ev">Hipótese</span></div><p>Sem noradrenalina no córtex pré-frontal, falha a troca de conjunto <a class="rf" href="#r19">[19]</a>. O fungar sai da rede respiratória do bulbo <a class="rf" href="#r20">[20]</a>, o arroto supragástrico é um padrão motor que se repete <a class="rf" href="#r22">[22]</a>, e o arco do soluço recebe modulação catecolaminérgica <a class="rf" href="#r26">[26]</a>. Nenhum estudo que encontrei testou o LC nesses três sinais.</p></li>
+<li><div><b>O que falta medir</b><span class="ev">Lacuna</span></div><p>Não encontrei estudo que medisse o LC, por exemplo por RM sensível à neuromelanina, em pessoas com esses sintomas de abertura, nem estudo do LC no fungar, no arroto ou no soluço.</p></li>
+</ol>
+</section>
+
+<section class="wrap refs">
+<style>.refs{padding-block:26px 44px}.refs h2{font-size:24px}.refs ol{padding-left:1.5em;font-size:14.5px;margin:12px 0 0}.refs li{margin:6px 0;scroll-margin-top:16px}.refs a{color:var(--b);overflow-wrap:anywhere}.foot{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}.foot+.foot{margin-top:8px}</style>
+<h2>Referências</h2>
+<ol>
+<li id="r1">Tatu L, Moulin T, Bogousslavsky J, Duvernoy H. Arterial territories of human brain: brainstem and cerebellum. Neurology. 1996;47(5):1125–1135. <a href="https://doi.org/10.1212/WNL.47.5.1125">doi:10.1212/WNL.47.5.1125</a></li>
+<li id="r2">Sanchez-Padilla J, Guzman JN, Ilijic E, Kondapalli J, Galtieri DJ, Yang B, et al. Mitochondrial oxidant stress in locus coeruleus is regulated by activity and nitric oxide synthase. Nat Neurosci. 2014;17(6):832–840. <a href="https://doi.org/10.1038/nn.3717">doi:10.1038/nn.3717</a></li>
+<li id="r3">Mather M, Harley CW. The locus coeruleus: essential for maintaining cognitive function and the aging brain. Trends Cogn Sci. 2016;20(3):214–226. <a href="https://doi.org/10.1016/j.tics.2016.01.001">doi:10.1016/j.tics.2016.01.001</a></li>
+<li id="r4">Bekar LK, Wei HS, Nedergaard M. The locus coeruleus-norepinephrine network optimizes coupling of cerebral blood volume with oxygen demand. J Cereb Blood Flow Metab. 2012;32(12):2135–2145. <a href="https://doi.org/10.1038/jcbfm.2012.115">doi:10.1038/jcbfm.2012.115</a></li>
+<li id="r5">Guedj E, Campion JY, Dudouet P, Kaphan E, Bregeon F, Tissot-Dupont H, et al. 18F-FDG brain PET hypometabolism in patients with long COVID. Eur J Nucl Med Mol Imaging. 2021;48(9):2823–2833. <a href="https://doi.org/10.1007/s00259-021-05215-4">doi:10.1007/s00259-021-05215-4</a></li>
+<li id="r6">Yong SJ. Persistent brainstem dysfunction in long-COVID: a hypothesis. ACS Chem Neurosci. 2021;12(4):573–580. <a href="https://doi.org/10.1021/acschemneuro.0c00793">doi:10.1021/acschemneuro.0c00793</a></li>
+<li id="r7">Rua C, Raman B, Rodgers CT, Newcombe VFJ, Manktelow A, Chatfield DA, et al. Quantitative susceptibility mapping at 7 T in COVID-19: brainstem effects and outcome associations. Brain. 2024. <a href="https://doi.org/10.1093/brain/awae215">doi:10.1093/brain/awae215</a></li>
+<li id="r8">Jacobs HIL, Ibrahim T, Vahidy FS, et al. Lower locus coeruleus integrity in older COVID-19 survivors: initial findings from an international 7T MRI consortium. Alzheimers Dement. 2023;19(Suppl 16). Resumo de congresso. <a href="https://doi.org/10.1002/alz.080224">doi:10.1002/alz.080224</a></li>
+<li id="r9">Aston-Jones G, Cohen JD. An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance. Annu Rev Neurosci. 2005;28:403–450. <a href="https://doi.org/10.1146/annurev.neuro.28.061604.135709">doi:10.1146/annurev.neuro.28.061604.135709</a></li>
+<li id="r10">Szot P, White SS, Greenup JL, Leverenz JB, Peskind ER, Raskind MA. Compensatory changes in the noradrenergic nervous system in the locus ceruleus and hippocampus of postmortem subjects with Alzheimer's disease and dementia with Lewy bodies. J Neurosci. 2006;26(2):467–478. <a href="https://doi.org/10.1523/JNEUROSCI.4265-05.2006">doi:10.1523/JNEUROSCI.4265-05.2006</a></li>
+<li id="r11">Taylor BK, Westlund KN. The noradrenergic locus coeruleus as a chronic pain generator. J Neurosci Res. 2017;95(6):1336–1346. <a href="https://doi.org/10.1002/jnr.23956">doi:10.1002/jnr.23956</a></li>
+<li id="r12">Llorca-Torralba M, Borges G, Neto F, Mico JA, Berrocoso E. Noradrenergic locus coeruleus pathways in pain modulation. Neuroscience. 2016;338:93–113. <a href="https://doi.org/10.1016/j.neuroscience.2016.05.057">doi:10.1016/j.neuroscience.2016.05.057</a></li>
+<li id="r13">McBurney-Lin J, Lu J, Zuo Y, et al. Locus coeruleus-norepinephrine modulation of sensory processing and perception: a focused review. Neurosci Biobehav Rev. 2019. <a href="https://doi.org/10.1016/j.neubiorev.2019.06.009">doi:10.1016/j.neubiorev.2019.06.009</a></li>
+<li id="r14">Arnsten AFT. Stress signalling pathways that impair prefrontal cortex structure and function. Nat Rev Neurosci. 2009;10(6):410–422. <a href="https://doi.org/10.1038/nrn2648">doi:10.1038/nrn2648</a></li>
+<li id="r15">Wang LY, Shofer JB, Rohde K, Hart KL, Hoff DJ, McFall YH, et al. Prazosin for the treatment of behavioral symptoms in patients with Alzheimer disease with agitation and aggression. Am J Geriatr Psychiatry. 2009;17(9):744–751. <a href="https://doi.org/10.1097/JGP.0b013e3181ab8c61">doi:10.1097/JGP.0b013e3181ab8c61</a></li>
+<li id="r16">Le Heron C, Holroyd CB, Salamone J, Husain M. Brain mechanisms underlying apathy. J Neurol Neurosurg Psychiatry. 2019;90(3):302–312. <a href="https://doi.org/10.1136/jnnp-2018-318265">doi:10.1136/jnnp-2018-318265</a></li>
+<li id="r17">David MCB, Del Giovane M, Liu KY, Gostick B, Rowe JB, Oboh I, et al. Cognitive and neuropsychiatric effects of noradrenergic treatment in Alzheimer's disease: systematic review and meta-analysis. J Neurol Neurosurg Psychiatry. 2022;93(10):1080–1090. <a href="https://doi.org/10.1136/jnnp-2022-329136">doi:10.1136/jnnp-2022-329136</a></li>
+<li id="r18">Mintzer J, Lanctôt KL, Scherer RW, Rosenberg PB, Herrmann N, van Dyck CH, et al. Effect of methylphenidate on apathy in patients with Alzheimer disease: the ADMET 2 randomized clinical trial. JAMA Neurol. 2021;78(11):1324–1332. <a href="https://doi.org/10.1001/jamaneurol.2021.3356">doi:10.1001/jamaneurol.2021.3356</a></li>
+<li id="r19">McGaughy J, Ross RS, Eichenbaum H. Noradrenergic, but not cholinergic, deafferentation of prefrontal cortex impairs attentional set-shifting. Neuroscience. 2008;153(1):63–71. <a href="https://doi.org/10.1016/j.neuroscience.2008.01.064">doi:10.1016/j.neuroscience.2008.01.064</a></li>
+<li id="r20">Moore JD, Deschênes M, Furuta T, Huber D, Smear MC, Demers M, et al. Hierarchy of orofacial rhythms revealed through whisking and breathing. Nature. 2013;497(7448):205–210. <a href="https://doi.org/10.1038/nature12076">doi:10.1038/nature12076</a></li>
+<li id="r21">Zelano C, Jiang H, Zhou G, Arora N, Schuele S, Rosenow J, et al. Nasal respiration entrains human limbic oscillations and modulates cognitive function. J Neurosci. 2016;36(49):12448–12467. <a href="https://doi.org/10.1523/JNEUROSCI.2586-16.2016">doi:10.1523/JNEUROSCI.2586-16.2016</a></li>
+<li id="r22">Kessing BF, Bredenoord AJ, Smout AJPM. Mechanisms of gastric and supragastric belching: a study using concurrent high-resolution manometry and impedance monitoring. Neurogastroenterol Motil. 2012;24(12):e573–e579. <a href="https://doi.org/10.1111/nmo.12024">doi:10.1111/nmo.12024</a></li>
+<li id="r23">Mittal RK, et al. Transient lower esophageal sphincter relaxation. Gastroenterology. 1995;109(2):601–610. <a href="https://doi.org/10.1016/0016-5085(95)90351-8">doi:10.1016/0016-5085(95)90351-8</a></li>
+<li id="r24">Steger M, Schneemann M, Fox M. Systemic review: the pathogenesis and pharmacological treatment of hiccups. Aliment Pharmacol Ther. 2015;42(9):1037–1050. <a href="https://doi.org/10.1111/apt.13374">doi:10.1111/apt.13374</a></li>
+<li id="r25">Chang FY, Lu CL. Hiccup: mystery, nature and treatment. J Neurogastroenterol Motil. 2012;18(2):123–130. <a href="https://doi.org/10.5056/jnm.2012.18.2.123">doi:10.5056/jnm.2012.18.2.123</a></li>
+<li id="r26">Nausheen F, Mohsin H, Lakhan SE. Neurotransmitters in hiccups. SpringerPlus. 2016;5(1):1357. <a href="https://doi.org/10.1186/s40064-016-3034-3">doi:10.1186/s40064-016-3034-3</a></li>
+<li id="r27">Fenik VB, Davies RO, Kubin L. REM sleep-like atonia of hypoglossal (XII) motoneurons is caused by loss of noradrenergic and serotonergic inputs. Am J Respir Crit Care Med. 2005;172(10):1322–1330. <a href="https://doi.org/10.1164/rccm.200412-1750OC">doi:10.1164/rccm.200412-1750OC</a></li>
+<li id="r28">Taranto-Montemurro L, Messineo L, Sands SA, Azarbarzin A, Marques M, Edwards BA, et al. The combination of atomoxetine and oxybutynin greatly reduces obstructive sleep apnea severity: a randomized, placebo-controlled, double-blind crossover trial. Am J Respir Crit Care Med. 2019;199(10):1267–1276. <a href="https://doi.org/10.1164/rccm.201808-1493OC">doi:10.1164/rccm.201808-1493OC</a></li>
+<li id="r29">Biancardi V, Bicego KC, Almeida MC, Gargaglioni LH. Locus coeruleus noradrenergic neurons and CO2 drive to breathing. Pflugers Arch. 2008;455(6):1119–1128. <a href="https://doi.org/10.1007/s00424-007-0338-8">doi:10.1007/s00424-007-0338-8</a></li>
+<li id="r30">Zhu Y, Fenik P, Zhan G, Mazza E, Kelz M, Aston-Jones G, et al. Selective loss of catecholaminergic wake-active neurons in a murine sleep apnea model. J Neurosci. 2007;27(37):10060–10071. <a href="https://doi.org/10.1523/JNEUROSCI.0857-07.2007">doi:10.1523/JNEUROSCI.0857-07.2007</a></li>
+<li id="r31">Yaffe K, et al. Sleep-disordered breathing, hypoxia, and risk of mild cognitive impairment and dementia in older women. JAMA. 2011;306(6):613–619. <a href="https://doi.org/10.1001/jama.2011.1115">doi:10.1001/jama.2011.1115</a></li>
+<li id="r32">Hauglund N, et al. Norepinephrine-mediated slow vasomotion drives glymphatic clearance during sleep. Cell. 2025;188(3):606–622.e17. <a href="https://doi.org/10.1016/j.cell.2024.11.027">doi:10.1016/j.cell.2024.11.027</a></li>
+<li id="r33">Heneka MT, Nadrigny F, Regen T, Martinez-Hernandez A, Dumitrescu-Ozimek L, Terwel D, et al. Locus ceruleus controls Alzheimer's disease pathology by modulating microglial functions through norepinephrine. Proc Natl Acad Sci U S A. 2010;107(13):6058–6063. <a href="https://doi.org/10.1073/pnas.0909586107">doi:10.1073/pnas.0909586107</a></li>
+<li id="r34">Braak H, Thal DR, Ghebremedhin E, Del Tredici K. Stages of the pathologic process in Alzheimer disease: age categories from 1 to 100 years. J Neuropathol Exp Neurol. 2011;70(11):960–969. <a href="https://doi.org/10.1097/NEN.0b013e318232a379">doi:10.1097/NEN.0b013e318232a379</a></li>
+</ol>
+<p class="foot">Siglas do mapa: Amg, amígdala; BO, bulbo olfatório; CCA, cingulado anterior; CD, corno dorsal; CPF, córtex pré-frontal; DMV, núcleo motor dorsal do vago; EV, estriado ventral; Hip, hipocampo; LC, locus coeruleus; NA, núcleo ambíguo; NTS, núcleo do trato solitário; preBötC, complexo pré-Bötzinger; Tál, tálamo; VII, núcleo motor do facial; XII, núcleo do hipoglosso.</p>
+<p class="foot">Conjectura de Rachel Ingrid Pereira da Rocha Jannuzzi. Material de estudo, não orientação clínica. A página funciona offline; os textos e os circuitos ficam num bloco de dados no início do script.</p>
+</section>
+
+<script>
+{
+/* BLOCO DE DADOS
+   COND: rótulos das duas camadas de cada cartão (A = quadro clínico, B = papel do LC).
+   S: estruturas. a/b = participa dos sintomas / é alvo do LC; p = posição no desenho (640 x 520) em cada vista
+      (enc = encéfalo, tro = tronco e vias aéreas); c = circuitos; r = referências; f, A, B = textos.
+   C: circuitos. v = vista preferida; cor = A (sintoma), B (LC), V (fluxo) ou K (retroalimentação);
+      e = setas [origem, destino, tipo]; tipo a, b, v ou k dá a cor; com "i", a seta é pontilhada (aferência).
+   SEQ: passos da sequência de causa e efeito. de = passos que causam este (suas setas aparecem esmaecidas);
+      c = circuito completo ligado ao passo; curto = legenda sob o mapa; causa e efeito = texto do cartão. */
+const COND={A:{rot:'No quadro'},B:{rot:'O LC aqui'}};
+const S={
+lc:{n:'Locus coeruleus',s:'LC',p:{enc:[456,346],tro:[512,74]},a:0,b:1,ev:'Hipótese',c:['perf','hs','hr','ap','fu','ar','so','apn','dem'],r:[2,3,9,27,34],
+ f:'Principal fonte de noradrenalina do encéfalo. Ajusta vigília, ganho sensorial e atenção, alternando entre modo fásico e tônico [9]. Dispara como marca-passo, com custo metabólico alto [2].',
+ A:'Ponto de convergência da conjectura: os cinco sintomas de abertura saem de alvos do LC, e as retroalimentações voltam a ele.',
+ B:'Vulnerável por três vias: estresse oxidante do disparo em marca-passo [2], exposição a toxinas e infecções [3] e tau precoce, presente aqui antes do córtex [34]. Neste mapa, “LC” inclui os grupos noradrenérgicos vizinhos da ponte, que também excitam os motoneurônios do hipoglosso [27].'},
+bas:{n:'Artéria basilar e ramos',s:'Basilar',p:{enc:[382,372]},a:0,b:0,ev:'Indireta',c:['perf','dem'],r:[1,2,30],
+ f:'Irriga a ponte. O LC fica no tegmento dorsolateral da ponte rostral, território de ramos circunferenciais da basilar e da artéria cerebelar superior [1].',
+ A:'Porta de entrada da conjectura: queda de fluxo, microangiopatia ou inflamação vascular reduziriam o oxigênio que chega a um núcleo de alto gasto.',
+ B:'O LC tem pouca folga metabólica [2]. Em camundongos, seis meses de hipóxia e reoxigenação mataram cerca de 40% dos neurônios catecolaminérgicos da vigília [30]. Que a hipoperfusão crônica faça o mesmo é hipótese.'},
+ins:{n:'Insultos ao fluxo do tronco',s:'Insultos',p:{enc:[318,472]},a:0,b:0,ev:'Indireta',c:['perf'],r:[3,5,6,7,8],
+ f:'O que reduz sangue e oxigênio no tronco: hipoperfusão, microangiopatia, hipóxia, inflamação vascular e infecções, como a COVID-19.',
+ A:'No long COVID, o PET mostra hipometabolismo do giro olfatório e de áreas límbicas que se estende ao tronco e ao cerebelo; os aglomerados do tronco acompanham mais queixas [5]. Em sobreviventes hospitalizados, a RM de 7 T mostrou alterações no bulbo, na ponte e no mesencéfalo, associadas ao pico de PCR na internação e à pior recuperação [7].',
+ B:'Num resumo de congresso com 12 sobreviventes e 6 controles, o LC inteiro não diferiu, mas um pequeno aglomerado no LC médio teve integridade menor [8]. Há hipótese formal de disfunção persistente do tronco no long COVID [6], e o LC é especialmente exposto a infecções [3].'},
+cpf:{n:'Córtex pré-frontal',s:'CPF',p:{enc:[146,222],tro:[300,34]},a:1,b:1,ev:'Moderada',c:['hr','ap','fu','ar'],r:[14,16,19],
+ f:'Planejar, iniciar, trocar de regra e segurar respostas automáticas.',
+ A:'Entra em três sintomas: apatia, por menos iniciativa [16]; hiper-reatividade, por menos freio sobre a amígdala [14]; e perseveração, por dificuldade de trocar de conjunto [19].',
+ B:'Funciona numa faixa ótima de noradrenalina: o excesso, via receptores α1, desliga o CPF e fortalece a amígdala [14]. Em ratos, retirar a noradrenalina do CPF medial prejudicou especificamente a troca de conjunto atencional [19].'},
+cca:{n:'Cingulado anterior',s:'CCA',p:{enc:[252,152]},a:1,b:1,ev:'Indireta',c:['hs','ap'],r:[11,16,17,18],
+ f:'Pesa custo e benefício do esforço, monitora conflito e dá o tom afetivo da dor.',
+ A:'Com o estriado ventral, é o núcleo da rede da apatia nas imagens de várias doenças [16].',
+ B:'Faz parte do córtex pré-frontal medial, onde terminais do LC facilitam a dor crônica [11]. Drogas noradrenérgicas melhoraram a apatia na doença de Alzheimer [17], e o metilfenidato também [18].'},
+ev:{n:'Estriado ventral',s:'EV',p:{enc:[282,268]},a:1,b:0,ev:'Sem evidência',c:['ap'],r:[16],
+ f:'Converte valor em ação: decide se a recompensa compensa o esforço.',
+ A:'Com o cingulado anterior dorsal, forma o núcleo da rede da apatia [16].',
+ B:'A modulação mais estudada aqui é dopaminérgica. Não encontrei evidência de papel direto do LC na apatia por esta estação.'},
+amg:{n:'Amígdala',s:'Amg',p:{enc:[296,330]},a:1,b:1,ev:'Moderada',c:['hr','fu'],r:[10,14,15,21],
+ f:'Detecta ameaça e dispara a resposta de alarme.',
+ A:'Hiper-reatividade: no estresse, ativa o tronco e eleva a noradrenalina; o nível que desliga o CPF fortalece a amígdala [14]. O fluxo nasal também sincroniza suas oscilações [21].',
+ B:'Forma um laço com o LC. Na doença de Alzheimer, os neurônios que sobram no LC mostram sinais de compensação, como mais RNA de tirosina hidroxilase [10]. A prazosina, que bloqueia receptores α1, melhorou agitação e agressividade num ensaio piloto com 22 pacientes [15].'},
+hip:{n:'Hipocampo',s:'Hip',p:{enc:[354,338]},a:1,b:1,ev:'Moderada',c:['dem','fu'],r:[10,21,34],
+ f:'Memória episódica; uma das primeiras regiões corticais atingidas na doença de Alzheimer.',
+ A:'Alvo da retroalimentação: a tau aparece primeiro no tronco, sobretudo no LC, e só depois chega à região transentorrinal e ao hipocampo [34]. O fluxo nasal sincroniza suas oscilações [21].',
+ B:'Recebe noradrenalina do LC. Com a perda de neurônios do LC, os que sobram brotam axônios para o hipocampo [10].'},
+tal:{n:'Tálamo',s:'Tál',p:{enc:[400,228]},a:1,b:1,ev:'Indireta',c:['hs'],r:[13],
+ f:'Retransmite ao córtex o que chega dos sentidos e regula o que passa.',
+ A:'Hipersensibilidade: estação de passagem da dor e dos demais sentidos até o córtex.',
+ B:'A noradrenalina muda o ganho dos neurônios sensoriais e a relação sinal-ruído, com efeito que depende da dose [13].'},
+cdm:{n:'Corno dorsal (bulbo caudal e medula)',s:'CD',p:{enc:[444,482]},a:1,b:1,ev:'Moderada',c:['hs'],r:[11,12],
+ f:'Primeira estação central da dor e do tato: o corno dorsal da medula e seu prolongamento no bulbo, o núcleo trigeminal caudal.',
+ A:'Hipersensibilidade: sem freio descendente, o corno dorsal amplifica o que chega.',
+ B:'O LC desce ao corno dorsal e, em geral, inibe a transmissão da dor [12]. Depois de lesão, pode inverter o papel e facilitar a hipersensibilidade [11].'},
+bo:{n:'Bulbo olfatório',s:'BO',p:{enc:[182,324],tro:[124,64]},a:1,b:0,ev:'Sem evidência',c:['fu'],r:[5,21],
+ f:'Primeira estação do olfato; recebe o ar que entra pelo nariz a cada inspiração.',
+ A:'Hipótese para o fungar: a respiração nasal sincroniza oscilações do córtex olfatório, da amígdala e do hipocampo [21]. Fungar em série estimularia esse circuito.',
+ B:'Não encontrei ligação direta do LC com o fungar por aqui. No long COVID, o giro olfatório aparece hipometabólico no PET [5].'},
+gli:{n:'Limpeza glinfática',s:'Glinfático',p:{enc:[120,400]},a:0,b:1,ev:'Moderada',c:['dem'],r:[32],
+ f:'Fluxo de líquor pelo encéfalo durante o sono profundo, que remove resíduos do metabolismo.',
+ A:'Retroalimentação: menos limpeza, mais resíduo acumulado, inclusive as proteínas ligadas à demência. Esse último passo é inferência.',
+ B:'Em camundongos, ondas lentas de noradrenalina do LC no sono NREM contraem e relaxam os vasos e bombeiam líquor para dentro do encéfalo; o zolpidem reduziu essas ondas [32].'},
+dem:{n:'Demência',s:'Demência',p:{enc:[130,476]},a:1,b:1,ev:'Moderada',c:['dem'],r:[17,31,32,33,34],
+ f:'Declínio cognitivo progressivo, com perda de autonomia.',
+ A:'Ponto de chegada das retroalimentações: hipóxia noturna [31], limpeza glinfática menor [32] e perda de modulação noradrenérgica [33].',
+ B:'A tau começa no LC [34]. Sem noradrenalina, a microglia inflama mais e fagocita menos amiloide [33]. Drogas noradrenérgicas tiveram efeito pequeno sobre a cognição global na doença de Alzheimer [17].'},
+hipx:{n:'Hipóxia intermitente',s:'Hipóxia',p:{enc:[566,476],tro:[104,318]},a:1,b:0,ev:'Moderada',c:['apn','dem'],r:[30,31],
+ f:'Quedas repetidas de oxigênio seguidas de reoxigenação, a cada apneia.',
+ A:'Em mulheres idosas, a apneia do sono aumentou o risco de comprometimento cognitivo ou demência; pesou a hipóxia, não a fragmentação do sono [31].',
+ B:'Em camundongos, seis meses de hipóxia e reoxigenação mataram 40% dos neurônios catecolaminérgicos da vigília, LC incluído, com prejuízo irreversível da vigília [30]. Fecha o círculo: a apneia lesa o LC que segura a via aérea.'},
+prebotc:{n:'Complexo pré-Bötzinger',s:'preBötC',p:{tro:[464,236]},a:1,b:1,ev:'Indireta',c:['fu','so','apn'],r:[20,29],
+ f:'Gera o ritmo inspiratório. Em roedores, funciona como relógio mestre de fungar, lamber e mexer as vibrissas [20].',
+ A:'Comum a três circuitos: fungar, soluçar e apneia central.',
+ B:'O LC é sensível ao CO2: lesar seus neurônios noradrenérgicos reduziu a resposta ventilatória à hipercapnia em ratos [29]. Menos LC, menos estímulo para respirar quando o CO2 sobe.'},
+vii:{n:'Núcleo motor do facial',s:'VII',p:{tro:[452,178]},a:1,b:1,ev:'Hipótese',c:['fu'],r:[27],
+ f:'Comanda a musculatura da face, incluindo os dilatadores da narina.',
+ A:'Fungar: abre a narina a cada inspiração rápida.',
+ B:'Não encontrei estudo do LC aqui no fungar; o papel é hipótese, por analogia com o hipoglosso [27].'},
+xii:{n:'Núcleo do hipoglosso',s:'XII',p:{tro:[490,314]},a:1,b:1,ev:'Moderada',c:['fu','apn'],r:[27,28],
+ f:'Comanda a língua, incluindo o genioglosso, principal dilatador da faringe.',
+ A:'Apneia obstrutiva: com menos comando no sono, a base da língua recua e fecha a faringe. No fungar, o genioglosso acompanha a inspiração.',
+ B:'Em ratos, a queda de atividade do hipoglosso num estado semelhante ao sono REM se explica pela retirada de noradrenalina e serotonina [27]. Em pessoas com apneia, uma noite de atomoxetina, que eleva a noradrenalina, com oxibutinina reduziu muito a gravidade [28].'},
+na:{n:'Núcleo ambíguo',s:'NA',p:{tro:[476,268]},a:1,b:0,ev:'Sem evidência',c:['ar','so'],r:[22,25],
+ f:'Motoneurônios do vago para faringe, laringe e esôfago superior.',
+ A:'Soluçar: fecha a laringe logo após a contração do diafragma, o que produz o som [25]. Arrotar: relaxa o esfíncter esofágico superior para o ar passar [22].',
+ B:'Não encontrei evidência de papel direto do LC aqui nesses sintomas.'},
+nts:{n:'Núcleo do trato solitário',s:'NTS',p:{tro:[514,244]},a:1,b:0,ev:'Sem evidência',c:['ar','so'],r:[23,24],
+ f:'Porta de entrada do que chega pelo vago: distensão do estômago, irritação do esôfago, química do sangue.',
+ A:'Arrotar e soluçar começam aqui: a distensão do estômago sobe pelo vago e dispara o reflexo [23][24].',
+ B:'O NTS tem neurônios noradrenérgicos próprios (grupo A2), distintos do LC. A ligação do LC com estes reflexos não foi testada.'},
+dmv:{n:'Núcleo motor dorsal do vago',s:'DMV',p:{tro:[500,282]},a:1,b:0,ev:'Sem evidência',c:['ar'],r:[22,23],
+ f:'Neurônios parassimpáticos do vago para o estômago e o esfíncter esofágico inferior.',
+ A:'Arroto gástrico: o reflexo vago-vagal relaxa de forma transitória o esfíncter inferior e deixa sair o ar do estômago [23][22].',
+ B:'Hipótese: a desmodulação noradrenérgica do vago dorsal mudaria o limiar desse reflexo. Não testado.'},
+fren:{n:'Núcleo do frênico (C3 a C5)',s:'Frênico',p:{tro:[476,432]},a:1,b:0,ev:'Sem evidência',c:['fu','ar','so','apn'],r:[24,29],
+ f:'Motoneurônios do diafragma, na medula cervical de C3 a C5.',
+ A:'Via final de quatro circuitos: fungar, arroto supragástrico, soluço e respiração no sono [24].',
+ B:'Recebe o ritmo do preBötC; o LC age antes, no estímulo para respirar [29].'},
+narina:{n:'Narina e dilatadores nasais',s:'Narina',p:{tro:[62,104]},a:1,b:0,ev:'Não se aplica',c:['fu'],r:[],
+ f:'Entrada do ar; os dilatadores, inervados pelo facial, abrem o vestíbulo nasal na inspiração.',
+ A:'Fungar: inspirações nasais curtas e rápidas, em série.',
+ B:'Efetor. O LC age antes, nos núcleos do tronco.'},
+lingua:{n:'Língua e genioglosso',s:'Língua',p:{tro:[130,152]},a:1,b:0,ev:'Não se aplica',c:['fu','apn'],r:[27,28],
+ f:'O genioglosso puxa a língua para a frente e mantém a faringe aberta.',
+ A:'Apneia obstrutiva: no sono, com menos tônus, a base da língua recua e fecha a faringe [28].',
+ B:'Efetor. O tônus vem do hipoglosso, que depende de noradrenalina [27].'},
+glote:{n:'Laringe e glote',s:'Glote',p:{tro:[200,250]},a:1,b:0,ev:'Não se aplica',c:['so'],r:[25],
+ f:'Abre e fecha a passagem de ar na laringe.',
+ A:'Soluçar: fecha logo depois da contração do diafragma, e o ar que entra de golpe faz o som do soluço [25].',
+ B:'Efetor. O LC age antes, nos núcleos do tronco.'},
+esof:{n:'Esôfago e esfíncteres',s:'Esôfago',p:{tro:[232,330]},a:1,b:0,ev:'Não se aplica',c:['ar'],r:[22,23],
+ f:'Tubo muscular com dois esfíncteres: o superior, comandado pelo ambíguo, e o inferior, pelo vago dorsal.',
+ A:'Dois arrotos. No gástrico, o esfíncter inferior relaxa e o ar do estômago sobe [23]. No supragástrico, o ar é puxado para o esôfago e expelido logo em seguida, sem chegar ao estômago [22].',
+ B:'Efetor. O LC age antes, nos núcleos do tronco e no CPF.'},
+diaf:{n:'Diafragma',s:'Diafragma',p:{tro:[240,412]},a:1,b:0,ev:'Não se aplica',c:['fu','ar','so','apn'],r:[22,25],
+ f:'Principal músculo da inspiração.',
+ A:'Fungar e respirar: contrações rápidas ou rítmicas. Soluçar: contração súbita e involuntária [25]. Arroto supragástrico: contrai e puxa ar para o esôfago [22].',
+ B:'Efetor. O LC age antes, no estímulo para respirar.'},
+est:{n:'Estômago',s:'Estômago',p:{tro:[262,474]},a:1,b:0,ev:'Não se aplica',c:['ar','so'],r:[23,24],
+ f:'Reservatório; sua distensão é captada por fibras aferentes do vago.',
+ A:'A distensão gástrica dispara o arroto gástrico [23] e é um dos gatilhos do soluço [24].',
+ B:'Efetor e fonte de aferência. O LC age antes, nos núcleos do tronco.'}
+};
+const C={
+perf:{n:'Fluxo → LC',v:'enc',cor:'V',ev:'Hipótese',r:[1,2,3,4,5,7],cam:'Insultos → basilar e ramos → LC; o LC doente piora o acoplamento',
+ e:[['ins','bas','v'],['bas','lc','v'],['lc','bas','k']],
+ f:'Chegada de sangue ao tegmento dorsal da ponte, onde fica o LC [1].',
+ A:'Abertura do quadro na conjectura: um insulto ao fluxo do tronco, como o da COVID-19, que deixa marcas no tronco no PET e na RM [5][7].',
+ B:'O LC gasta muito para manter o disparo em marca-passo [2] e é exposto a toxinas e infecções [3]. Também regula o próprio fluxo: a noradrenalina ajusta o volume de sangue à demanda de oxigênio [4]. Com o LC doente, o acoplamento piora e a lesão se autoalimenta. Esse último elo é hipótese.'},
+hs:{n:'Hipersensibilidade',v:'enc',cor:'A',ev:'Moderada',r:[11,12,13],cam:'LC → corno dorsal e tálamo; corno dorsal → tálamo → cingulado',
+ e:[['lc','cdm','b'],['cdm','tal','ai'],['lc','tal','b'],['tal','cca','a']],
+ f:'Ganho sensorial: o quanto um estímulo chega intenso ao córtex.',
+ A:'Estímulos comuns passam a incomodar ou doer.',
+ B:'O LC freia a dor no corno dorsal [12] e, depois de lesão, pode virar gerador de hipersensibilidade [11]. Nos demais sentidos, a noradrenalina muda a relação sinal-ruído de forma dependente da dose [13]. Desmodulação aqui tira o freio ou aumenta o ganho.'},
+hr:{n:'Hiper-reatividade',v:'enc',cor:'A',ev:'Indireta',r:[9,10,14,15],cam:'Amígdala ↔ LC; LC → CPF; CPF → amígdala',
+ e:[['amg','lc','a'],['lc','amg','b'],['lc','cpf','b'],['cpf','amg','a']],
+ f:'Alarme: detectar ameaça e reagir.',
+ A:'Reações desproporcionais a estímulos e contrariedades.',
+ B:'Desmodulação não é só falta: os neurônios que sobram no LC compensam [10], e o modo tônico alto favorece distração e reatividade [9]. Noradrenalina alta, via α1, desliga o CPF e fortalece a amígdala [14]. A prazosina, que bloqueia α1, melhorou agitação e agressividade na doença de Alzheimer num ensaio piloto [15].'},
+ap:{n:'Apatia',v:'enc',cor:'A',ev:'Moderada',r:[16,17,18],cam:'LC → cingulado e CPF; cingulado → estriado ventral → CPF',
+ e:[['lc','cca','b'],['lc','cpf','b'],['cca','ev','a'],['ev','cpf','a']],
+ f:'Motivação: decidir que vale a pena agir e começar.',
+ A:'Menos iniciativa e interesse. A rede central envolve o cingulado anterior dorsal e o estriado ventral [16].',
+ B:'É a ponte terapêutica mais forte: na doença de Alzheimer, drogas noradrenérgicas melhoraram a apatia numa metanálise de 8 ensaios [17], e o metilfenidato, catecolaminérgico, reduziu a apatia num ensaio com 200 pacientes [18].'},
+apn:{n:'Apneia do sono',v:'tro',cor:'A',ev:'Moderada',r:[27,28,29,30],cam:'LC → hipoglosso (língua) e preBötC; hipóxia → LC',
+ e:[['lc','xii','b'],['xii','lingua','a'],['lingua','hipx','k'],['lc','prebotc','b'],['prebotc','fren','a'],['fren','diaf','a'],['hipx','lc','k']],
+ f:'Paradas ou reduções da respiração no sono, por colapso da faringe (obstrutiva) ou falta de comando (central).',
+ A:'Quinto sintoma de abertura e o principal motor da retroalimentação.',
+ B:'Obstrutiva: o tônus do genioglosso depende de noradrenalina [27], e elevá-la reduziu a apneia [28]. Central: o LC participa do estímulo do CO2 [29]. Círculo vicioso: a hipóxia intermitente da apneia mata neurônios do LC [30].'},
+fu:{n:'Fungar',v:'tro',cor:'A',ev:'Hipótese',r:[19,20,21,27],cam:'CPF → preBötC → facial (narina), hipoglosso (língua) e frênico; o LC modula',
+ e:[['cpf','prebotc','a'],['prebotc','vii','a'],['vii','narina','a'],['prebotc','xii','a'],['xii','lingua','a'],['prebotc','fren','a'],['fren','diaf','a'],['lc','prebotc','b'],['lc','xii','b'],['lc','cpf','b'],['narina','bo','ai'],['bo','amg','ai'],['bo','hip','ai']],
+ f:'Inspirações nasais rápidas. Em roedores, o fungar sai da rede respiratória do bulbo, que coordena os movimentos orofaciais [20].',
+ A:'Perseveração orofaríngea, primeira vertente: o fungar se repete sem causa nasal aparente.',
+ B:'Duas leituras, ambas hipóteses. De cima: sem noradrenalina no CPF, falha a troca de conjunto e o programa motor se repete [19]. De baixo: menos tônus noradrenérgico nos núcleos motores, como no hipoglosso [27]. Leitura extra: o fluxo nasal sincroniza amígdala e hipocampo [21], e fungar em série seria autoestimulação.'},
+ar:{n:'Arrotar',v:'tro',cor:'A',ev:'Hipótese',r:[19,22,23],cam:'Gástrico: estômago → NTS → DMV → esôfago. Supragástrico: CPF → frênico → diafragma, com o ambíguo abrindo o esôfago',
+ e:[['est','nts','ai'],['nts','dmv','a'],['dmv','esof','a'],['cpf','fren','a'],['fren','diaf','a'],['na','esof','a'],['lc','cpf','b']],
+ f:'Saída de ar pelo esôfago. No arroto gástrico, reflexo, o ar vem do estômago; no supragástrico, nem chega lá [22].',
+ A:'Perseveração orofaríngea, segunda vertente: arrotos em série.',
+ B:'O supragástrico é um padrão motor que se repete: o diafragma puxa ar para o esôfago e o expulsa logo em seguida [22]. Seria o candidato à perseveração. O gástrico depende do reflexo vago-vagal, com relaxamento transitório do esfíncter inferior [23]. O elo com o LC passaria pela falha de troca no CPF [19]. Hipótese.'},
+so:{n:'Soluçar',v:'tro',cor:'A',ev:'Hipótese',r:[24,25,26],cam:'Vago → NTS → rede respiratória → frênico (diafragma) e ambíguo (glote)',
+ e:[['est','nts','ai'],['nts','prebotc','a'],['prebotc','fren','a'],['fren','diaf','a'],['prebotc','na','a'],['na','glote','a'],['lc','prebotc','b']],
+ f:'Arco reflexo: entra pelo vago, pelo frênico e pelo simpático, tem centro no tronco e sai para o diafragma e a laringe [24].',
+ A:'Perseveração orofaríngea, terceira vertente: soluços em série.',
+ B:'O arco do soluço recebe modulação catecolaminérgica e serotoninérgica [26], e lesões centrais, como o AVC, causam soluço persistente [25]. A desmodulação noradrenérgica mudaria o limiar do reflexo. Hipótese.'},
+dem:{n:'Demência',v:'enc',cor:'K',ev:'Moderada',r:[4,30,31,32,33,34],cam:'LC → glinfático e hipocampo; hipóxia → LC e demência; LC → basilar',
+ e:[['lc','gli','b'],['gli','dem','k'],['lc','hip','k'],['hipx','lc','k'],['hipx','dem','k'],['lc','bas','k']],
+ f:'Quatro alças levam a disfunção do LC de volta ao encéfalo como degeneração.',
+ A:'A apneia aumenta o risco de comprometimento cognitivo e demência, pelo componente de hipóxia [31].',
+ B:'Limpeza: o LC bombeia o líquor glinfático no sono [32]. Inflamação: sem noradrenalina, a microglia inflama mais e limpa menos amiloide [33]. Tau: começa no LC antes do córtex [34]. Fluxo: o LC ajusta o acoplamento neurovascular [4], e a hipóxia da apneia o lesa [30].'}
+};
+const SEQ=[
+{t:'Insulto ao fluxo',v:'enc',c:'perf',ev:'Indireta',r:[1,5,7],de:[],
+ e:[['ins','bas','v']],
+ curto:'Causa: um insulto ao fluxo do tronco. Efeito: menos sangue e oxigênio chegam à ponte.',
+ causa:'Hipoperfusão, microangiopatia, hipóxia ou inflamação vascular, como na COVID-19. No long COVID, PET e RM mostram alterações no tronco [5][7].',
+ efeito:'Cai a oferta à ponte, território de ramos da basilar e da artéria cerebelar superior, onde fica o LC [1].'},
+{t:'O LC entra em disfunção',v:'enc',c:'perf',ev:'Hipótese',r:[2,3,30],de:[0],
+ e:[['bas','lc','v']],
+ curto:'Causa: menos oxigênio num núcleo de alto gasto. Efeito: o LC entra em disfunção.',
+ causa:'O LC dispara como marca-passo, com estresse oxidante alto [2], e é exposto a toxinas e infecções [3].',
+ efeito:'Com pouca folga metabólica, adoece antes dos vizinhos. Em camundongos, hipóxia e reoxigenação repetidas mataram 40% dos neurônios catecolaminérgicos da vigília [30]; que a hipoperfusão faça o mesmo é hipótese.'},
+{t:'Desmodulação noradrenérgica',v:'enc',c:null,ev:'Indireta',r:[9,10],de:[1],
+ e:[['lc','cdm','b'],['lc','tal','b'],['lc','amg','b'],['lc','hip','b'],['lc','cca','b'],['lc','cpf','b']],
+ curto:'Causa: o LC em disfunção. Efeito: noradrenalina de menos em alguns alvos e de mais em outros.',
+ causa:'O LC é a principal fonte de noradrenalina do encéfalo e ajusta vigília, ganho sensorial e atenção [9].',
+ efeito:'O tom sai do ponto: falta em alguns alvos e sobra em outros, porque os neurônios que restam compensam [10]. Daí saem os sintomas dos próximos passos.'},
+{t:'Hipersensibilidade',v:'enc',c:'hs',ev:'Moderada',r:[11,12,13],de:[2],
+ e:[['lc','cdm','b'],['cdm','tal','ai'],['lc','tal','b'],['tal','cca','a']],
+ curto:'Causa: menos freio no corno dorsal e ganho sensorial alterado. Efeito: estímulos comuns incomodam ou doem.',
+ causa:'O LC perde o freio descendente sobre o corno dorsal [12] e desregula o ganho sensorial no tálamo [13].',
+ efeito:'O que chega da periferia sobe amplificado até o cingulado. Depois de lesão, o LC pode até passar a facilitar a dor [11].'},
+{t:'Hiper-reatividade',v:'enc',c:'hr',ev:'Indireta',r:[10,14,15],de:[2],
+ e:[['amg','lc','a'],['lc','amg','b'],['lc','cpf','b'],['cpf','amg','a']],
+ curto:'Causa: noradrenalina alta desliga o CPF e solta a amígdala. Efeito: reações desproporcionais.',
+ causa:'Os neurônios que sobram no LC compensam [10]. Noradrenalina alta, via receptores α1, desliga o CPF e fortalece a amígdala [14].',
+ efeito:'Reações desproporcionais. A prazosina, que bloqueia α1, melhorou a agitação num piloto na doença de Alzheimer [15].'},
+{t:'Apatia',v:'enc',c:'ap',ev:'Moderada',r:[16,17,18],de:[2],
+ e:[['lc','cca','b'],['lc','cpf','b'],['cca','ev','a'],['ev','cpf','a']],
+ curto:'Causa: falta de noradrenalina no cingulado e no CPF. Efeito: menos iniciativa.',
+ causa:'Falta noradrenalina no cingulado anterior e no CPF, que com o estriado ventral decidem se vale a pena agir [16].',
+ efeito:'Menos iniciativa e interesse. Drogas noradrenérgicas melhoraram a apatia na doença de Alzheimer [17][18].'},
+{t:'Fungar',v:'tro',c:'fu',ev:'Hipótese',r:[19,20,27],de:[],
+ e:[['lc','cpf','b'],['cpf','prebotc','a'],['lc','prebotc','b'],['prebotc','vii','a'],['vii','narina','a'],['prebotc','xii','a'],['xii','lingua','a']],
+ curto:'Causa: falha de troca no CPF e tônus alterado no tronco. Efeito: o fungar se repete.',
+ causa:'Sem noradrenalina no CPF, falha a troca de conjunto [19]. No tronco, muda o tônus noradrenérgico dos núcleos motores [27].',
+ efeito:'O programa de inspiração nasal rápida, gerado na rede respiratória do bulbo [20], se repete sem causa nasal.'},
+{t:'Arrotar',v:'tro',c:'ar',ev:'Hipótese',r:[19,22,23],de:[],
+ e:[['lc','cpf','b'],['cpf','fren','a'],['fren','diaf','a'],['na','esof','a']],
+ curto:'Causa: falha de troca no CPF. Efeito: o padrão do arroto supragástrico se repete.',
+ causa:'A mesma falha de troca de conjunto no CPF [19].',
+ efeito:'O diafragma puxa ar para o esôfago e o expulsa logo em seguida, em série: é o arroto supragástrico [22]. O gástrico, reflexo vago-vagal, fica no circuito completo [23].'},
+{t:'Soluçar',v:'tro',c:'so',ev:'Hipótese',r:[24,25,26],de:[],
+ e:[['est','nts','ai'],['nts','prebotc','a'],['lc','prebotc','b'],['prebotc','fren','a'],['fren','diaf','a'],['prebotc','na','a'],['na','glote','a']],
+ curto:'Causa: o arco do soluço sem a modulação habitual. Efeito: soluços em série.',
+ causa:'O arco do soluço recebe modulação catecolaminérgica [26]. Desmodulado, o limiar do reflexo mudaria; lesões centrais também causam soluço persistente [25].',
+ efeito:'Contração súbita do diafragma seguida do fechamento da laringe, repetida [24][25].'},
+{t:'Apneia do sono',v:'tro',c:'apn',ev:'Moderada',r:[27,28,29],de:[],
+ e:[['lc','xii','b'],['xii','lingua','a'],['lc','prebotc','b'],['prebotc','fren','a'],['fren','diaf','a'],['lingua','hipx','k']],
+ curto:'Causa: menos tônus no genioglosso e menos estímulo do CO2. Efeito: apneias e hipóxia no sono.',
+ causa:'Menos noradrenalina no hipoglosso, que segura o genioglosso [27], e menos estímulo do CO2 vindo do LC [29].',
+ efeito:'No sono, a base da língua recua e fecha a faringe, e o comando para respirar enfraquece. Elevar a noradrenalina reduziu a apneia [28]. Cada apneia traz hipóxia.'},
+{t:'O efeito vira causa',v:'tro',c:'apn',ev:'Moderada',r:[30],de:[9],
+ e:[['hipx','lc','k']],
+ curto:'Causa: a hipóxia de cada apneia. Efeito: mais perda de neurônios do LC, e o círculo fecha.',
+ causa:'Hipóxia e reoxigenação repetidas, a cada apneia.',
+ efeito:'Em camundongos, seis meses disso mataram 40% dos neurônios catecolaminérgicos da vigília [30]. Menos LC, mais apneia: o círculo se fecha.'},
+{t:'Retroalimentação na demência',v:'enc',c:'dem',ev:'Moderada',r:[4,31,32,33,34],de:[1],
+ e:[['hipx','lc','k'],['lc','gli','b'],['gli','dem','k'],['hipx','dem','k'],['lc','hip','k'],['lc','bas','k']],
+ curto:'Causa: LC em perda e hipóxia noturna. Efeito: limpeza, inflamação, tau e fluxo pioram, e a demência avança.',
+ causa:'LC em perda e hipóxia noturna, somados.',
+ efeito:'Menos limpeza glinfática no sono [32], microglia mais inflamatória [33], tau que sai do LC para o hipocampo [34] e pior acoplamento do fluxo [4]. A apneia com hipóxia aumentou o risco de demência [31]. O fluxo pior leva de volta ao passo 1.'}
+];
+/* FIM DO BLOCO DE DADOS */
+
+/* Raio aproximado de cada estrutura [horizontal, vertical], para as setas tocarem o contorno. */
+const R={lc:{enc:[8,6],tro:[9,7]},cpf:{enc:[54,44],tro:[35,22]},cca:[24,24],tal:[40,23],ev:[15,10],amg:[16,11],hip:[30,9],bo:[22,6],cdm:[6,12],bas:[8,8],ins:[64,22],gli:[78,22],dem:[68,22],hipx:[59,22],prebotc:[13,9],vii:[12,8],xii:[9,9],na:[7,14],nts:[8,16],dmv:[7,12],fren:[7,22],narina:[13,8],lingua:[50,32],glote:[12,6],esof:[9,46],diaf:[136,10],est:[76,38]};
+const VN={enc:'Encéfalo',tro:'Tronco e vias aéreas'},VD={enc:'do encéfalo',tro:'do tronco'};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const card=$('#card'),arrows=$('#arrows');
+const st={v:'enc',m:'tudo',sel:null,seq:null};
+const RF=t=>t.replace(/\[(\d+)\]/g,'<a class="rf" href="#r$1">[$1]</a>');
+const SL=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
+const PILL=e=>`<span class="ev ev-${SL(e)}">${e}</span>`;
+const REFS=a=>a.length?`<p class="fonte">Referências: ${a.map(n=>`<a href="#r${n}">${n}</a>`).join(', ')}</p>`:'';
+const CC={A:'',B:' b',V:' v',K:' k'};
+const CHIP=k=>`<button class="chip${CC[C[k].cor]}" data-go="${k}">${C[k].n}</button>`;
+
+function rad(k,ux,uy){let r=R[k];if(!Array.isArray(r))r=r[st.v];return 1/Math.hypot(ux/r[0],uy/r[1])}
+function drawArrows(){
+ let list=null,trail=[],dflt='a';const sq=!!st.seq;
+ if(sq){
+  const s=SEQ[st.seq.i],k=new Set(s.e.map(e=>e[0]+'>'+e[1]));list=s.e;
+  for(const j of s.de)if(SEQ[j].v===s.v)for(const e of SEQ[j].e){const id=e[0]+'>'+e[1];if(!k.has(id)){k.add(id);trail.push(e)}}
+ }else if(st.sel&&st.sel.t==='c'){list=C[st.sel.id].e;dflt=C[st.sel.id].cor.toLowerCase()}
+ if(!list){arrows.innerHTML='';return 0}
+ let h='',miss=0,n=0;
+ const edge=(a,b,k,pad)=>{const x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1,ux=x/m,uy=y/m,r=rad(k,ux,uy)+pad;return[a[0]+ux*r,a[1]+uy*r]};
+ const one=(x,y,t,cls,sty)=>{
+  const p=S[x].p[st.v],q=S[y].p[st.v];if(!p||!q)return false;
+  const dx=q[0]-p[0],dy=q[1]-p[1],cx=(p[0]+q[0])/2-dy*.2,cy=(p[1]+q[1])/2+dx*.2;
+  const a=edge(p,[cx,cy],x,2),b=edge(q,[cx,cy],y,7);
+  const col=(t||dflt)[0],inp=!!t&&t.includes('i');
+  h+=`<path class="ar ${col}${inp?' i':''}${cls}"${sty} marker-end="url(#m${col})" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}"/>`;
+  return true;
+ };
+ for(const [x,y,t] of trail)one(x,y,t,' tr','');
+ for(const [x,y,t] of list)if(!one(x,y,t,sq?' sq':'',sq?` style="--d:${(n++*.45).toFixed(2)}s"`:''))miss++;
+ arrows.innerHTML=h;return sq?0:miss;
+}
+
+function drawCard(miss){
+ const sel=st.sel;let h;
+ if(st.seq)h=seqCard();
+ else if(!sel){
+  h=`<p class="tipo">Resumo</p><h2>Como ler o mapa</h2><p class="lead2">${RF('Conjectura: um insulto ao fluxo do tronco tira o LC do eixo [2][5]. A desmodulação noradrenérgica é falta em alguns alvos e excesso compensatório em outros [10], e daí sairiam os cinco sintomas de abertura. A apneia, a limpeza glinfática e a inflamação devolvem o dano ao encéfalo como demência [30][32][33].')}</p><button class="seqgo" data-seq>${PLAYIC}Sequência de causa e efeito</button><h3>Circuitos</h3><ul class="ov">${Object.keys(C).map(k=>`<li>${CHIP(k)}<span class="cam">${C[k].cam}</span></li>`).join('')}</ul><p class="fonte">Toque numa estrutura para ver a função, o papel no quadro e o do LC. Há duas vistas: o encéfalo e o tronco com as vias aéreas.</p>`;
+ }else if(sel.t==='s'){
+  const d=S[sel.id],vs=Object.keys(d.p);
+  h=`<p class="tipo">Estrutura · ${vs.length>1?'nas duas vistas':'vista '+VD[vs[0]]}</p><h2>${d.n}</h2><p class="sig">No mapa: ${d.s}</p><h3>Função</h3><p>${RF(d.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(d.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(d.ev)}</h3><p>${RF(d.B)}</p>${d.c.length?`<h3>Circuitos</h3><div class="bx">${d.c.map(CHIP).join('')}</div>`:''}${REFS(d.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }else{
+  const c=C[sel.id],o=st.v==='enc'?'tro':'enc';
+  h=`<p class="tipo">Circuito</p><h2>${c.n}</h2><p class="cam">${c.cam}</p><h3>Função</h3><p>${RF(c.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(c.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(c.ev)}</h3><p>${RF(c.B)}</p>${miss?`<p class="nota">Parte deste circuito está na vista ${VD[o]}. <button class="lnk" data-view="${o}">Ver vista ${VD[o]}</button></p>`:''}${REFS(c.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }
+ card.innerHTML=h;
+}
+
+let shown=null;
+function render(){
+ if(st.seq)st.v=SEQ[st.seq.i].v;
+ for(const v of ['enc','tro'])$('#v-'+v).style.display=st.v===v?'':'none';
+ if(shown&&shown!==st.v){const g=$('#v-'+st.v);g.classList.remove('fadein');void g.getBoundingClientRect();g.classList.add('fadein')}
+ shown=st.v;
+ $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.v));
+ $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
+ const cs=!st.seq&&st.sel&&st.sel.t==='c'?st.sel.id:null;
+ $$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cs));
+ const ed=st.seq?SEQ[st.seq.i].e:cs?C[cs].e:null,nodes=ed?new Set(ed.flatMap(e=>[e[0],e[1]])):null,on={};
+ for(const k in S){const d=S[k];on[k]=nodes?nodes.has(k):st.m==='tudo'||(st.m==='a'&&!!d.a)||(st.m==='b'&&!!d.b)||(st.m==='ab'&&!!d.a&&!!d.b)}
+ $$('.s').forEach(el=>{const k=el.dataset.id;el.classList.toggle('dim',!on[k]);el.classList.toggle('sel',!!(st.sel&&st.sel.t==='s'&&st.sel.id===k))});
+ $$('[data-l]').forEach(el=>el.classList.toggle('dim',!on[el.dataset.l]));
+ drawCard(drawArrows());
+ seqBar();
+}
+
+function pick(sel){
+ stopTimer();st.seq=null;
+ st.sel=sel;
+ if(sel&&sel.t==='c')st.v=C[sel.id].v;
+ render();
+}
+
+$$('.s').forEach(el=>{
+ const d=S[el.dataset.id];
+ if(d.a)el.dataset.a='';
+ if(d.b)el.dataset.b='';
+ el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',d.n);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick({t:'s',id:el.dataset.id})}});
+});
+$$('.s,.hit,.hitl,.lb').forEach(el=>el.addEventListener('click',()=>pick({t:'s',id:el.dataset.id||el.dataset.h||el.dataset.l})));
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>{if(st.seq){stopTimer();st.seq=null}st.v=b.dataset.v;render()}));
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{if(st.seq){stopTimer();st.seq=null}st.m=b.dataset.m;if(st.sel&&st.sel.t==='c')st.sel=null;render()}));
+$$('[data-c]').forEach(b=>b.addEventListener('click',()=>pick(st.sel&&st.sel.t==='c'&&st.sel.id===b.dataset.c?null:{t:'c',id:b.dataset.c})));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){
+  pick({t:'c',id:b.dataset.go});
+  const ch=$('.chips'),cb=ch.querySelector(`[data-c="${b.dataset.go}"]`);
+  ch.scrollLeft+=cb.getBoundingClientRect().left-ch.getBoundingClientRect().left-(ch.clientWidth-cb.clientWidth)/2;
+  if(innerWidth<900)$('#map').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+ }
+ else if(b.dataset.view){st.v=b.dataset.view;render()}
+ else if('seq' in b.dataset)seqStart();
+ else if('home' in b.dataset)pick(null);
+});
+/* Sequência de causa e efeito */
+const DUR=8000;let timer=null;
+const IC={play:'M4 2.5v11l9-5.5z',pause:'M4 2.5h3v11H4zM9 2.5h3v11H9z',again:'M8 2.5a5.5 5.5 0 1 0 5.4 4.5h-1.6A4 4 0 1 1 8 4v2.2l3.2-2.9L8 .4z'};
+const PLAYIC=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${IC.play}"/></svg>`;
+function stopTimer(){clearTimeout(timer);timer=null}
+function arm(){stopTimer();if(!st.seq||!st.seq.play)return;timer=setTimeout(()=>{if(!st.seq)return;if(st.seq.i<SEQ.length-1){st.seq.i++;render();arm()}else{st.seq.play=false;seqBar()}},DUR)}
+function seqGo(i,play){stopTimer();st.sel=null;st.seq={i:Math.max(0,Math.min(SEQ.length-1,i)),play:!!play};render();arm()}
+function seqStart(){seqGo(0,!calm);if(innerWidth<900)$('#map').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+function seqCard(){const s=SEQ[st.seq.i];return `<p class="tipo">Sequência · passo ${st.seq.i+1} de ${SEQ.length}</p><h2>${s.t}</h2><h3 class="hc">Causa</h3><p>${RF(s.causa)}</p><h3 class="he">Efeito</h3><p>${RF(s.efeito)}</p><p class="evl">Evidência deste elo ${PILL(s.ev)}</p>${REFS(s.r)}<div class="bx">${s.c?`<button class="lnk" data-go="${s.c}">Ver o circuito completo</button>`:''}<button class="lnk" data-home>Sair da sequência</button></div>`}
+function seqBar(){
+ const on=!!st.seq;$('#seqgo').hidden=on;$('#seqon').hidden=!on;$('#hint').hidden=on;if(!on)return;
+ const i=st.seq.i,n=SEQ.length,s=SEQ[i],end=i===n-1&&!st.seq.play;
+ $('#sct').textContent=`Passo ${i+1} de ${n}`;
+ $('#sfill').style.width=((i+1)/n*100)+'%';
+ $('#scap').innerHTML=`<b>${s.t}.</b> ${s.curto}`;
+ $('#sprev').disabled=i===0;$('#snext').disabled=i===n-1;
+ $('#splayi').setAttribute('d',st.seq.play?IC.pause:end?IC.again:IC.play);
+ $('#splay').setAttribute('aria-label',st.seq.play?'Pausar':end?'Recomeçar':'Reproduzir');
+}
+$('#seqgo').addEventListener('click',seqStart);
+$('#sprev').addEventListener('click',()=>{if(st.seq)seqGo(st.seq.i-1,false)});
+$('#snext').addEventListener('click',()=>{if(st.seq)seqGo(st.seq.i+1,false)});
+$('#splay').addEventListener('click',()=>{if(!st.seq)return;if(st.seq.play){st.seq.play=false;stopTimer();seqBar()}else if(st.seq.i===SEQ.length-1)seqGo(0,true);else{st.seq.play=true;arm();seqBar()}});
+$('#sx').addEventListener('click',()=>pick(null));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.seq&&st.seq.play){st.seq.play=false;stopTimer();seqBar()}});
+if(/\/conjecturas\//i.test(location.pathname))$('#volta').hidden=false;
+render();
+}
+</script>
+</body>
+</html>

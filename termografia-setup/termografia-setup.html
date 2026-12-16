@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termografia: o setup da pesquisa e por que ela importa agora</title>
+<meta name="claude:search" content="Esquema interativo em duas vistas do setup de termografia periorbital ProPOM: a sala, a cabine, o visor binocular, a câmera UTi320E a 50 cm, o termo-higrômetro, o tubo de referência Fluke, e a cadeia de medição do fóton ao relatório, com os vieses (deriva, umidade, radiação refletida, geometria), a sequência da coleta passo a passo e o argumento sobre a importância da termografia hoje, com referências e DOI.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181b;--mute:#5d6168;--line:#dcdde1;--band:#f3f1ed;--brain:#fbfaf8;--edge:#b5afa6;--a:#c2570c;--at:#fde4d1;--b:#1766d1;--v:#c62828;--k:#6d3fb0;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff9b54;--at:#4a2814;--b:#6aa8ff;--v:#ff6b6b;--k:#b892ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff9b54;--at:#4a2814;--b:#6aa8ff;--v:#ff6b6b;--k:#b892ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:18px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.rf{color:var(--mute);text-decoration:none;font-size:.85em}
+.ev{font:600 13px/1.4 var(--sans);padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.ev-medido{border-color:var(--b);color:var(--b)}.ev-em-aberto{border-color:var(--a);color:var(--a)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+<style>.top{padding-block:24px 18px}.top h1{font-size:clamp(32px,5.4vw,50px);max-width:28ch}.lede{font-size:17px;max-width:66ch;margin-top:12px}.eyebrow{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}.volta{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;color:var(--b);text-decoration:none;font-size:15px}.volta[hidden]{display:none}</style>
+<a class="volta" id="volta" href="../index.html" hidden>← Todas as conjecturas</a>
+<p class="eyebrow">Método</p>
+<h1>Termografia: o setup da pesquisa e por que ela importa agora</h1>
+<p class="lede">A temperatura é a única variável de estado fisiológico que se mede à distância, sem tocar e sem parar. O preço é que tudo interfere: o ar da sala, a umidade, o que reflete na pele, a deriva do próprio sensor. Este é o setup que isola cada uma dessas interferências, e o que ele mede.</p>
+</header>
+
+<section class="band">
+<style>
+.band{background:var(--band);border-block:1px solid var(--line);padding-block:16px 22px}
+.app{display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:14px}}
+@media(max-width:600px){#map{width:calc(100% + 36px);margin-inline:-18px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+.sa{background:var(--at);border:2px solid var(--a)}.sb{border:3px solid var(--b)}.sab{background:var(--at);border:3px solid var(--b)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}.chip{font-size:14.5px;padding:0 13px}}
+.cg{flex:none;align-self:center;font:650 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 2px 0 6px}
+.cg:first-child{padding-left:0}
+.chip{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1.5px var(--a)}
+.chip.b[aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1.5px var(--b)}
+.chip.v[aria-pressed=true]{border-color:var(--v);box-shadow:inset 0 0 0 1.5px var(--v)}
+.chip.k[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
+#map{width:100%;height:auto;max-height:72vh;display:block;margin-inline:auto}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.hint[hidden]{display:none}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.ln{width:26px;height:0;border-top:3px solid;flex:none}
+.ln.v{border-color:var(--v)}.ln.b{border-color:var(--b)}.ln.a{border-color:var(--a)}.ln.k{border-top-style:dashed;border-color:var(--k)}.ln.i{border-top-style:dotted;border-color:var(--mute)}
+.room{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:10 7;opacity:.7}
+.foil{fill:var(--brain);stroke:none}
+.tape{fill:url(#foilp);stroke:var(--ink);stroke-width:3.5;opacity:.85}
+.supp{fill:none;stroke:var(--edge);stroke-width:1.8;opacity:.8}
+.head{fill:var(--brain);stroke:var(--edge);stroke-width:2}
+.wire{fill:none;stroke:var(--edge);stroke-width:1.6}
+.axl{fill:none;stroke:var(--mute);stroke-width:1.4;stroke-dasharray:6 5}
+.tick{stroke:var(--mute);stroke-width:1.6}
+.s{fill:var(--brain);stroke:var(--edge);stroke-width:2;cursor:pointer;transition:opacity .25s}
+.s[data-a]{fill:var(--at);stroke:var(--a)}
+.s[data-b]{stroke:var(--b);stroke-width:4}
+.s.lin{fill:none!important;stroke-width:3}
+.s.lin[data-a]{stroke:var(--a)}
+.dim{opacity:.15}
+.s.sel{stroke-width:5.5;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.35}}
+.lb{font:600 23px var(--sans);fill:var(--ink);text-anchor:middle;cursor:pointer;paint-order:stroke;stroke:var(--brain);stroke-width:5px;stroke-linejoin:round;transition:opacity .25s}
+.lb.sm{font-size:20px}
+.lbb{fill:var(--b);font-weight:800}
+.st{text-anchor:start}.en{text-anchor:end}
+.lm{font:italic 21px var(--serif);fill:var(--mute);text-anchor:middle;pointer-events:none}
+.ld{stroke:var(--mute);stroke-width:1.3;fill:none;transition:opacity .25s}
+.hit{fill:transparent;cursor:pointer}
+.hitl{fill:none;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
+.ar{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 7;animation:flow 1.1s linear infinite;pointer-events:none}
+.ar.i{stroke-dasharray:2 6}
+.ar.a{stroke:var(--a)}.ar.b{stroke:var(--b)}.ar.v{stroke:var(--v)}
+.ar.k{stroke:var(--k);stroke-dasharray:16 6;animation-name:flowk}
+.ma{fill:var(--a)}.mb{fill:var(--b)}.mv{fill:var(--v)}.mk{fill:var(--k)}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes flowk{to{stroke-dashoffset:-44}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:clamp(24px,3vw,30px)}
+.card h3{font:650 15px/1.3 var(--sans);margin:16px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tipo{font-size:14px;color:var(--mute);margin-bottom:4px}
+.sig,.cam{color:var(--mute);margin-top:4px}
+.lead2{margin-top:8px}
+.ha::before,.hb::before{content:"";width:12px;height:12px;border-radius:50%;flex:none}
+.ha::before{background:var(--at);border:2px solid var(--a)}.hb::before{border:3px solid var(--b)}
+.fonte{font-size:14px;color:var(--mute);margin-top:14px}
+.fonte a{color:var(--b)}
+.lnk{margin-top:14px;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px;cursor:pointer}
+.nota{margin-top:12px;font-size:15px}
+.ov{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.ov li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ov .cam{margin:0;font-size:14px}
+.bx{display:flex;flex-wrap:wrap;gap:8px}
+.seq{margin-top:10px}
+.seqgo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.seqgo[hidden]{display:none}
+.card .seqgo{margin-top:14px}
+.seqgo svg,.sb svg{width:16px;height:16px;fill:currentColor;flex:none}
+.seqon{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px}
+.seqtop{display:flex;align-items:center;gap:6px}
+.sb{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;flex:none}
+.sb:disabled{opacity:.35;cursor:default}
+.sct{flex:1;font-size:14px;color:var(--mute);padding-left:4px}
+.sbar{height:4px;background:var(--line);border-radius:2px;margin:8px 0 7px;overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.scap{font-size:15px}
+.ar.sq{animation:flow 1.1s linear infinite,show .5s ease-out both;animation-delay:0s,var(--d)}
+.ar.k.sq{animation:flowk 1.1s linear infinite,show .5s ease-out both;animation-delay:0s,var(--d)}
+.ar.tr{opacity:.22;animation:none;stroke-width:2.4}
+@keyframes show{from{opacity:0}}
+.fadein{animation:show .45s ease-out}
+.hc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.he::before{content:"→";font:700 15px/1 var(--sans);flex:none}
+.evl{margin-top:12px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+<div class="wrap app">
+<div class="mapcol">
+<div class="ctl">
+<div class="seg" role="group" aria-label="Vista"><button data-v="set">Setup</button><button data-v="cad">Cadeia de medição</button></div>
+<div class="seg" role="group" aria-label="Destacar"><button data-m="tudo">Tudo</button><button data-m="a"><i class="sw sa"></i>Sinal</button><button data-m="b"><i class="sw sb"></i>Controle</button><button data-m="ab"><i class="sw sab"></i>Os dois</button></div>
+</div>
+<div class="chips" role="group" aria-label="Circuitos">
+<span class="cg">Coleta</span>
+<button class="chip" data-c="aq">Aquisição</button>
+<button class="chip b" data-c="geo">Distância e ângulo</button>
+<button class="chip b" data-c="sec">Vedação e secagem</button>
+<button class="chip k" data-c="rast">Referência</button>
+<span class="cg">Vieses</span>
+<button class="chip v" data-c="der">Deriva</button>
+<button class="chip v" data-c="umi">Umidade e ar</button>
+<button class="chip v" data-c="refl">Radiação refletida</button>
+<span class="cg">Dado</span>
+<button class="chip" data-c="cadf">Do fóton ao dado</button>
+<button class="chip" data-c="roi">ROI</button>
+<button class="chip k" data-c="compc">Compensações</button>
+</div>
+<svg id="map" viewBox="0 0 640 520" aria-label="Mapa com estruturas clicáveis">
+<defs>
+<pattern id="foilp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V14" stroke="var(--edge)" stroke-width="1.2" opacity=".5"/></pattern>
+<marker id="ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="ma" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mb" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mv" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+
+<g id="v-set">
+<rect class="room" x="16" y="26" width="608" height="474" rx="16"/>
+<rect class="foil" x="330" y="150" width="226" height="226" rx="8"/>
+<rect class="tape" x="330" y="150" width="226" height="226" rx="8"/>
+<path class="s" data-id="part" d="M244 182C278 182 302 206 302 230C302 234 300 238 298 241C306 245 312 251 313 257C311 262 304 264 296 264C299 272 296 278 290 281C294 287 291 293 283 295C281 305 273 313 257 315C223 317 196 292 194 256C192 220 210 182 244 182Z"/>
+<path class="head" d="M232 312C228 334 218 348 198 356C186 360 178 366 172 376"/>
+<rect class="supp" x="360" y="390" width="70" height="46" rx="4"/>
+<rect class="supp" x="458" y="390" width="70" height="46" rx="4"/>
+<rect class="supp" x="352" y="436" width="186" height="64" rx="4"/>
+<path class="wire" d="M258 430C310 426 330 380 364 354"/>
+<path class="wire" d="M548 210C552 190 560 170 576 160"/>
+<path class="axl" d="M330 236L538 236"/>
+<path class="tick" d="M332 228L332 244M536 228L536 244"/>
+<rect class="s" data-id="cabine" x="330" y="150" width="226" height="24" rx="10"/>
+<path class="s lin" data-id="veludo" d="M342 164L544 164L544 364L342 364Z"/>
+<rect class="s" data-id="ac" x="56" y="40" width="130" height="34" rx="10"/>
+<rect class="s" data-id="glab" x="200" y="44" width="44" height="30" rx="9"/>
+<rect class="s" data-id="sala" x="270" y="36" width="180" height="36" rx="18"/>
+<ellipse class="s" data-id="olho" cx="284" cy="226" rx="12" ry="8"/>
+<path class="s" data-id="borda" d="M308 206C318 206 332 214 332 236C332 258 318 266 308 266C312 252 312 220 308 206Z"/>
+<path class="s lin" data-id="borda" d="M316 268C322 288 330 300 344 308"/>
+<rect class="s" data-id="visor" x="330" y="212" width="12" height="48" rx="4"/>
+<rect class="s" data-id="tampa" x="346" y="206" width="10" height="60" rx="5"/>
+<rect class="s" data-id="cam" x="548" y="210" width="68" height="52" rx="8"/>
+<circle class="s" data-id="cam" cx="538" cy="236" r="11"/>
+<path class="s lin" data-id="dist" d="M330 236L538 236"/>
+<rect class="s" data-id="tubo" x="358" y="296" width="20" height="56" rx="10"/>
+<rect class="s" data-id="gpro" x="470" y="204" width="44" height="28" rx="9"/>
+<rect class="s" data-id="desum" x="452" y="318" width="88" height="32" rx="8"/>
+<rect class="s" data-id="selo" x="324" y="204" width="22" height="7" rx="3"/>
+<rect class="s" data-id="selo" x="324" y="261" width="22" height="7" rx="3"/>
+<rect class="s" data-id="selo" x="534" y="215" width="22" height="7" rx="3"/>
+<rect class="s" data-id="selo" x="534" y="250" width="22" height="7" rx="3"/>
+<rect class="s" data-id="altura" x="322" y="376" width="244" height="14" rx="4"/>
+<rect class="s" data-id="fluke" x="196" y="430" width="124" height="40" rx="10"/>
+<rect class="s" data-id="pc" x="40" y="430" width="124" height="40" rx="10"/>
+<circle class="hit" data-h="olho" cx="284" cy="226" r="16"/>
+<rect class="hit" data-h="borda" x="302" y="200" width="36" height="116"/>
+<rect class="hit" data-h="visor" x="324" y="206" width="20" height="60"/>
+<rect class="hit" data-h="tampa" x="344" y="200" width="18" height="72"/>
+<rect class="hit" data-h="tubo" x="350" y="290" width="36" height="68"/>
+<rect class="hit" data-h="gpro" x="464" y="198" width="56" height="40"/>
+<rect class="hit" data-h="desum" x="446" y="312" width="100" height="44"/>
+<rect class="hit" data-h="selo" x="318" y="198" width="34" height="20"/>
+<rect class="hit" data-h="selo" x="318" y="255" width="34" height="20"/>
+<rect class="hit" data-h="selo" x="528" y="209" width="34" height="19"/>
+<rect class="hit" data-h="selo" x="528" y="244" width="34" height="19"/>
+<rect class="hit" data-h="glab" x="194" y="38" width="56" height="42"/>
+<rect class="hit" data-h="altura" x="322" y="370" width="244" height="26"/>
+<path class="hitl" data-h="dist" d="M330 236L538 236"/>
+<path class="hitl" data-h="veludo" d="M342 364L544 364"/>
+<text class="lb" data-l="ac" x="121" y="63">Ar-cond.</text>
+<path class="ld" data-l="glab" d="M222 74L222 84"/>
+<text class="lb sm" data-l="glab" x="222" y="102">Govee sala</text>
+<text class="lb" data-l="sala" x="360" y="61">Sala climatizada</text>
+<text class="lb" data-l="part" x="212" y="166">Participante</text>
+<path class="ld" data-l="olho" d="M272 226L264 226"/>
+<text class="lb en" data-l="olho" x="260" y="233">ROI</text>
+<path class="ld" data-l="borda" d="M316 272L302 310"/>
+<text class="lb en" data-l="borda" x="298" y="322">Espuma</text>
+<path class="ld" data-l="visor" d="M342 222L366 200"/>
+<text class="lb st" data-l="visor" x="370" y="198">Visor</text>
+<path class="ld" data-l="tampa" d="M357 258L378 294"/>
+<text class="lb st" data-l="tampa" x="382" y="302">Tampa</text>
+<text class="lb" data-l="cabine" x="408" y="140">Cabine ProPOM</text>
+<path class="ld" data-l="veludo" d="M342 364L320 392"/>
+<text class="lb en" data-l="veludo" x="316" y="398">Veludo preto</text>
+<path class="ld" data-l="cam" d="M582 210L584 152"/>
+<text class="lb" data-l="cam" x="584" y="142">UTi320E</text>
+<text class="lb" data-l="dist" x="424" y="230">50 cm</text>
+<path class="ld" data-l="tubo" d="M378 324L394 328"/>
+<text class="lb st" data-l="tubo" x="398" y="334">Tubo</text>
+<text class="lb" data-l="gpro" x="492" y="198">Govee</text>
+<text class="lb" data-l="desum" x="496" y="312">Secante</text>
+<path class="ld" data-l="selo" d="M496 264L530 254"/>
+<text class="lb" data-l="selo" x="452" y="270">Vedação</text>
+<path class="ld" data-l="altura" d="M566 384L586 394"/>
+<text class="lb en" data-l="altura" x="612" y="402">Altura</text>
+<text class="lb" data-l="fluke" x="258" y="457">Fluke 1524</text>
+<text class="lb" data-l="pc" x="102" y="457">ProPOM</text>
+<text class="lm" x="112" y="494">corte lateral</text>
+</g>
+
+<g id="v-cad" style="display:none">
+<rect class="s" data-id="pele" x="14" y="43" width="152" height="58" rx="12"/>
+<rect class="s" data-id="cam" x="224" y="43" width="152" height="58" rx="12"/>
+<rect class="s" data-id="arq" x="434" y="43" width="152" height="58" rx="12"/>
+<rect class="s" data-id="conv" x="434" y="137" width="152" height="58" rx="12"/>
+<rect class="s" data-id="mat" x="224" y="137" width="152" height="58" rx="12"/>
+<rect class="s" data-id="orb" x="14" y="137" width="152" height="58" rx="12"/>
+<rect class="s" data-id="quad" x="14" y="231" width="152" height="58" rx="12"/>
+<rect class="s" data-id="win" x="224" y="231" width="152" height="58" rx="12"/>
+<rect class="s" data-id="est" x="434" y="231" width="152" height="58" rx="12"/>
+<rect class="s" data-id="comp" x="434" y="325" width="152" height="58" rx="12"/>
+<rect class="s" data-id="eq" x="224" y="325" width="152" height="58" rx="12"/>
+<rect class="s" data-id="rel" x="14" y="325" width="152" height="58" rx="12"/>
+<rect class="s" data-id="csv" x="224" y="419" width="152" height="58" rx="12"/>
+<rect class="s" data-id="sens" x="434" y="419" width="152" height="58" rx="12"/>
+<text class="lb" data-l="pele" x="90" y="80">Pele</text>
+<text class="lb" data-l="cam" x="300" y="80">Câmera</text>
+<text class="lb" data-l="arq" x="510" y="80">4 arquivos</text>
+<text class="lb" data-l="conv" x="510" y="174">Conversor</text>
+<text class="lb" data-l="mat" x="300" y="174">Matriz</text>
+<text class="lb" data-l="orb" x="90" y="174">Órbita</text>
+<text class="lb" data-l="quad" x="90" y="268">Quadrantes</text>
+<text class="lb" data-l="win" x="300" y="268">Janela 3×3</text>
+<text class="lb" data-l="est" x="510" y="268">Estatísticas</text>
+<text class="lb" data-l="comp" x="510" y="362">Compensação</text>
+<text class="lb" data-l="eq" x="300" y="362">Equalização</text>
+<text class="lb" data-l="rel" x="90" y="362">Relatório</text>
+<text class="lb" data-l="csv" x="300" y="456">Banco CSV</text>
+<text class="lb" data-l="sens" x="510" y="456">Sensores</text>
+<text class="lm" x="320" y="505">cada caixa é um passo; toque para ver o que entra e o que sai</text>
+</g>
+<g id="arrows"></g>
+</svg>
+<div class="seq" id="seq">
+<button class="seqgo" id="seqgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Sequência da coleta</button>
+<div class="seqon" id="seqon" hidden>
+<div class="seqtop">
+<button class="sb" id="sprev" aria-label="Passo anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5 1.2-1.2L7.4 8l4.3-4.3z"/></svg></button>
+<button class="sb" id="splay" aria-label="Pausar"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="splayi" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+<button class="sb" id="snext" aria-label="Próximo passo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5-1.2-1.2L8.6 8 4.3 3.7z"/></svg></button>
+<span class="sct" id="sct"></span>
+<button class="sb" id="sx" aria-label="Sair da sequência"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 2.6 8 6.8l4.2-4.2 1.2 1.2L9.2 8l4.2 4.2-1.2 1.2L8 9.2l-4.2 4.2-1.2-1.2L6.8 8 2.6 3.8z"/></svg></button>
+</div>
+<div class="sbar"><i id="sfill"></i></div>
+<p class="scap" id="scap"></p>
+</div>
+</div>
+<p class="hint" id="hint">Toque numa peça do setup ou na etiqueta. A vista Setup é um corte lateral: o participante encosta a face no visor de um lado, e a câmera fica montada por fora do outro lado, com só a lente para dentro.</p>
+<div class="lg" aria-label="Legenda das setas"><span><i class="ln a"></i>caminho do sinal</span><span><i class="ln b"></i>controle do ambiente</span><span><i class="ln v"></i>viés</span><span><i class="ln k"></i>rastreabilidade</span><span><i class="ln i"></i>leitura registrada</span></div>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+</section>
+
+<section class="wrap pontes">
+<style>.pontes{padding-block:34px 10px}.pontes h2{font-size:clamp(26px,3.6vw,36px)}.sub{color:var(--mute);margin-top:8px;max-width:64ch}.pontes ol{list-style:none;padding:0;margin:18px 0 0}.pontes li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}.pontes li>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.pontes b{font:600 19px/1.25 var(--serif)}.pontes p{max-width:70ch}@media(max-width:640px){.pontes li{grid-template-columns:minmax(0,1fr)}}</style>
+<h2>Por que termografia agora</h2>
+<p class="sub">Nove razões, da mais firme à que ainda está em aberto. Medido quer dizer medido neste setup; Literatura, publicado por outros; Norma, escrito em norma técnica.</p>
+<ol>
+<li><div><b>O canto medial não é escolha estética</b><span class="ev">Norma</span></div><p>Num estudo com 596 pessoas e 17 pontos da face, os cantos mediais e o máximo da face inteira deram a melhor discriminação de febre, com área sob a curva de 0,95 a 0,97 <a class="rf" href="#r5">[5]</a>. É o ponto que a ISO/TR 13154 recomenda <a class="rf" href="#r3">[3]</a>, com o equipamento regido pela IEC 80601-2-59 <a class="rf" href="#r4">[4]</a>.</p></li>
+<li><div><b>Emissividade e cor da pele</b><span class="ev">Literatura</span></div><p>O valor aceito para a pele é 0,98 <a class="rf" href="#r8">[8]</a>. Em 65 voluntários de fototipos diferentes, a emissividade média medida foi 0,972, sem diferença entre grupos de pigmentação <a class="rf" href="#r9">[9]</a>. É o que sustenta usar um ε único para todos os participantes.</p></li>
+<li><div><b>A distância precisa ser fixa</b><span class="ev">Literatura</span></div><p>A temperatura lida cai conforme o alvo se afasta: numa câmera testada, de 0,5 m a 4 m a diferença chegou a 5–10 °C, por radiação de outros objetos, absorção de vapor d'água e tamanho do alvo <a class="rf" href="#r11">[11]</a>. Daí a distância travada em 50 cm pelo apoio cefálico.</p></li>
+<li><div><b>Sensor não resfriado precisa de tempo</b><span class="ev">Literatura</span><span class="ev ev-medido">Medido</span></div><p>Para câmeras de mão, o mesmo estudo conclui que 30 minutos de estabilização bastam; para as de drone, 60 <a class="rf" href="#r11">[11]</a>. Aqui a aclimatação é de cerca de 40 minutos, e a deriva do conjunto foi medida na própria cabine: constante de tempo em torno de 22 minutos e cerca de 2,5 °C de deriva total.</p></li>
+<li><div><b>A cabine atenua o ar-condicionado</b><span class="ev ev-medido">Medido</span></div><p>Com termo-higrômetros pareados dentro e fora, a oscilação de umidade caiu cerca de 93% dentro da cabine, fator próximo de 13,5×, e a atenuação térmica no período do compressor ficou perto de 85%. Os períodos dominantes da sala, de 43 a 65 minutos, acompanham o ciclo do compressor. Daí a janela de coleta de 10 a 15 minutos com o ar desligado.</p></li>
+<li><div><b>Reprodutibilidade é o gargalo</b><span class="ev">Literatura</span></div><p>A termografia médica só vira medida quando o protocolo é explícito: é o que organizam a revisão de Ring e Ammer <a class="rf" href="#r1">[1]</a>, o checklist TISEM <a class="rf" href="#r2">[2]</a> e os ensaios padronizados de desempenho de termógrafos <a class="rf" href="#r7">[7]</a>. Sem isso, dois laboratórios medem a mesma face e não chegam ao mesmo número.</p></li>
+<li><div><b>Sem contato e sem parar</b><span class="ev">Literatura</span></div><p>Temperatura é a variável de estado fisiológico que se mede à distância, de forma repetida e prolongada, sem tocar o participante <a class="rf" href="#r1">[1]</a>. É isso que a torna candidata a alimentar um gêmeo digital fisiológico, que depende de atualização contínua de variáveis do paciente e do ambiente <a class="rf" href="#r13">[13]</a>.</p></li>
+<li><div><b>Microperfusão sem rastreio acessível</b><span class="ev">Indireta</span></div><p>No long COVID, a disfunção endotelial aparece associada aos sintomas não respiratórios: num estudo com cerca de 800 pacientes, metade tinha índice endotelial alterado <a class="rf" href="#r12">[12]</a>. Não existe rastreio barato e repetível de microperfusão. Esta é a lacuna para a qual o canto medial é um candidato, não uma resposta pronta.</p></li>
+<li><div><b>O limite honesto do proxy</b><span class="ev ev-em-aberto">Em aberto</span></div><p>O canto medial recebe sangue dos dois lados: ramos terminais da artéria oftálmica, vinda da carótida interna, e a artéria angular, ramo terminal da facial, vinda da carótida externa, que se anastomosam ali <a class="rf" href="#r10">[10]</a>. Então o sinal não é puro território de carótida interna, e a proporção varia de pessoa para pessoa. Soma-se a exatidão de ±2 °C da câmera. Validar o quanto disso sobra depois das compensações é o que esta dissertação está medindo.</p></li>
+</ol>
+</section>
+
+<section class="wrap refs">
+<style>.refs{padding-block:26px 44px}.refs h2{font-size:24px}.refs ol{padding-left:1.5em;font-size:14.5px;margin:12px 0 0}.refs li{margin:6px 0;scroll-margin-top:16px}.refs a{color:var(--b);overflow-wrap:anywhere}.foot{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}.foot+.foot{margin-top:8px}</style>
+<h2>Referências</h2>
+<ol>
+<li id="r1">Ring EFJ, Ammer K. Infrared thermal imaging in medicine. Physiol Meas. 2012;33(3):R33–R46. <a href="https://doi.org/10.1088/0967-3334/33/3/R33">doi:10.1088/0967-3334/33/3/R33</a></li>
+<li id="r2">Moreira DG, Costello JT, Brito CJ, Adamczyk JG, Ammer K, Bach AJE, et al. Thermographic imaging in sports and exercise medicine: a Delphi study and consensus statement on the measurement of human skin temperature (TISEM). J Therm Biol. 2017;69:155–162. <a href="https://doi.org/10.1016/j.jtherbio.2017.07.006">doi:10.1016/j.jtherbio.2017.07.006</a></li>
+<li id="r3">ISO/TR 13154:2017. Medical electrical equipment — Deployment, implementation and operational guidelines for identifying febrile humans using a screening thermograph. 2ª ed. Genebra: ISO; 2017. <a href="https://www.iso.org/standard/69347.html">iso.org/standard/69347.html</a></li>
+<li id="r4">IEC 80601-2-59:2017. Medical electrical equipment — Part 2-59: Particular requirements for the basic safety and essential performance of screening thermographs for human febrile temperature screening. 2ª ed. Genebra: IEC; 2017. Existe versão consolidada com a emenda de 2023 (IEC 80601-2-59:2017+AMD1:2023). <a href="https://webstore.iec.ch/publication/31055">webstore.iec.ch/publication/31055</a> · <a href="https://www.iso.org/standard/69346.html">iso.org/standard/69346.html</a></li>
+<li id="r5">Zhou Y, Ghassemi P, Chen M, McBride D, Casamento JP, Pfefer TJ, Wang Q. Clinical evaluation of fever-screening thermography: impact of consensus guidelines and facial measurement location. J Biomed Opt. 2020;25(9):097002. <a href="https://doi.org/10.1117/1.JBO.25.9.097002">doi:10.1117/1.JBO.25.9.097002</a></li>
+<li id="r6">Wang Q, Zhou Y, Ghassemi P, McBride D, Casamento JP, Pfefer TJ. Infrared thermography for measuring elevated body temperature: clinical accuracy, calibration, and evaluation. Sensors. 2021;22(1):215. <a href="https://doi.org/10.3390/s22010215">doi:10.3390/s22010215</a></li>
+<li id="r7">Ghassemi P, Pfefer TJ, Casamento JP, Simpson R, Wang Q. Best practices for standardized performance testing of infrared thermographs intended for fever screening. PLoS One. 2018;13(9):e0203302. <a href="https://doi.org/10.1371/journal.pone.0203302">doi:10.1371/journal.pone.0203302</a></li>
+<li id="r8">Steketee J. Spectral emissivity of skin and pericardium. Phys Med Biol. 1973;18(5):686–694. <a href="https://doi.org/10.1088/0031-9155/18/5/307">doi:10.1088/0031-9155/18/5/307</a></li>
+<li id="r9">Charlton M, Stanley SA, Whitman Z, Wenn V, Coats TJ, Sims M, Thompson JP. The effect of constitutive pigmentation on the measured emissivity of human skin. PLoS One. 2020;15(11):e0241843. <a href="https://doi.org/10.1371/journal.pone.0241843">doi:10.1371/journal.pone.0241843</a></li>
+<li id="r10">Bertelli E, Regoli M, Bracco S. An update on the variations of the orbital blood supply and hemodynamic. Surg Radiol Anat. 2017;39(5):485–496. <a href="https://doi.org/10.1007/s00276-016-1776-9">doi:10.1007/s00276-016-1776-9</a></li>
+<li id="r11">Wan Q, Brede B, Smigaj M, Kooistra L. Factors influencing temperature measurements from miniaturized thermal infrared (TIR) cameras: a laboratory-based approach. Sensors. 2021;21(24):8466. <a href="https://doi.org/10.3390/s21248466">doi:10.3390/s21248466</a></li>
+<li id="r12">Charfeddine S, Ibn Hadj Amor H, Jdidi J, Torjmen S, Kraiem S, Hammami R, et al. Long COVID 19 syndrome: is it related to microcirculation and endothelial dysfunction? Insights from TUN-EndCOV study. Front Cardiovasc Med. 2021;8:745758. <a href="https://doi.org/10.3389/fcvm.2021.745758">doi:10.3389/fcvm.2021.745758</a></li>
+<li id="r13">Coorey G, Figtree GA, Fletcher DF, Snelson VJ, Vernon ST, Winlaw D, et al. The health digital twin to tackle cardiovascular disease — a review of an emerging interdisciplinary field. npj Digit Med. 2022;5(1). <a href="https://doi.org/10.1038/s41746-022-00640-7">doi:10.1038/s41746-022-00640-7</a></li>
+</ol>
+<p class="foot">Equipamentos citados: câmera termográfica UNI-T UTi320E (320×240 px, FOV 56°×42°, 9 Hz, NETD &lt;65 mK, exatidão ±2 °C, foco mínimo 0,3 m), termo-higrômetro Govee H5179, termômetro de referência Fluke 1524. ROI: janela de 3×3 px (≈5 mm a 50 cm) no quadrante superior medial da região orbital, fora do lago lacrimal.</p>
+<p class="foot">Setup e protocolo de Rachel Ingrid Pereira da Rocha Jannuzzi — ProPOM, PEB/COPPE/UFRJ. Material de estudo e documentação de método, não orientação clínica. A página funciona offline; os textos, os circuitos e a sequência ficam num bloco de dados no início do script.</p>
+</section>
+
+<script>
+{
+/* BLOCO DE DADOS
+   COND: rótulos das duas camadas de cada cartão.
+   S: peças do setup e caixas da cadeia. a/b = está no caminho do sinal / é controle do ambiente;
+      p = posição no desenho (640 x 520) em cada vista (set = setup, cad = cadeia); c = circuitos;
+      r = referências; f = o que é; A = no protocolo; B = viés que controla; ev = nível.
+   C: circuitos. v = vista preferida; cor = A (sinal), B (controle), V (viés), K (rastreabilidade);
+      e = setas [origem, destino, tipo]; tipo a, b, v ou k dá a cor; com "i", a seta é pontilhada.
+   SEQ: sequência da coleta, passo a passo. de = passos anteriores que ficam esmaecidos ao fundo. */
+const COND={A:{rot:'No protocolo'},B:{rot:'Viés que controla'}};
+const S={
+part:{n:'Participante',s:'Participante',p:{set:[240,246]},a:1,b:0,ev:'Norma',c:['aq','geo'],r:[2,3],
+ f:'Fica sentado do lado de fora da cabine e apenas encosta os olhos no visor. Chega, faz cadastro e biometria, passa pelo checklist do dia, lava o rosto e aclimata.',
+ A:'Checklist do dia: maquiagem, exposição ao sol na véspera, exercício intenso, noite de sono, banho quente pela manhã, queixa de gripe na última semana e observação livre. Fica de frente para a câmera, então o olho direito aparece à esquerda da imagem.',
+ B:'O próprio corpo é fonte de variação: vasodilatação por banho quente ou exercício, creme na pele, suor. O checklist registra o que não dá para controlar e a aclimatação cuida do resto [2][3].'},
+olho:{n:'Canto medial do olho',s:'ROI',p:{set:[284,226]},a:1,b:1,ev:'Norma',c:['aq','geo','refl','roi'],r:[3,5,10],
+ f:'O canto interno do olho, onde a pele é fina e a vascularização é densa. É o ponto de medida.',
+ A:'A ROI é uma janela de 3×3 px, cerca de 5 mm a 50 cm, no quadrante superior medial, acima da carúncula. Fica fora do lago lacrimal de propósito: ali a umidade evapora e esfria a superfície.',
+ B:'Evita dois vieses de uma vez: a evaporação do filme lacrimal e a escolha subjetiva do pixel. A região é definida por referência anatômica, não pela abertura palpebral, para existir também com os olhos fechados [5]. O limite conhecido é a dupla irrigação do canto medial [10].'},
+altura:{n:'Altura de trabalho',s:'Altura',p:{set:[444,383]},a:0,b:1,ev:'Literatura',c:['geo'],r:[11],
+ f:'A caixa fica sobre uma tábua apoiada em caixas plásticas empilhadas, em cima de um armário.',
+ A:'O ajuste tem dois estágios: a pilha fixa o visor numa altura média, e a cadeira regulável faz o ajuste fino para a altura de cada participante.',
+ B:'Sem altura certa, o participante inclina ou estica o pescoço, e a angulação do canto medial muda de pessoa para pessoa. Ângulo e distância são justamente o que o setup precisa manter fixo [11]. Dois estágios resolvem o que um só não resolve: a pilha é grosseira e fixa, a cadeira é fina e por participante.'},
+borda:{n:'Interface facial de espuma',s:'Espuma',p:{set:[318,250]},a:0,b:1,ev:'Em aberto',c:['geo'],r:[],
+ f:'Anel de espuma em formato de máscara, com recorte para o nariz, montado num braço flexível preso à parede da cabine. É onde a face encosta.',
+ A:'Vedação leve, sem pressionar a região da ROI. O braço flexível acerta a posição para cada rosto. O fixador de cabeça impresso ainda não entrou: ele depende da base, e a base vem depois que a cabine estiver validada. O desenho fechado é um braço móvel que prende o posicionador de cabeça à base, para repetir sempre a mesma posição.',
+ B:'É o trade-off central do protótipo: pressão altera a perfusão local e falseia justamente o que se quer medir; fresta deixa entrar umidade da sala. A escolha foi aceitar a fresta, já que a sala também é climatizada. Enquanto o fixador não entra, a repetibilidade da posição depende do operador — e isso é limite declarado, não resolvido. O material também continua em aberto: espuma de poliuretano preocupa pela higienização entre coletas.'},
+visor:{n:'Visor',s:'Visor',p:{set:[336,236]},a:1,b:1,ev:'Projeto',c:['aq','geo'],r:[],
+ f:'Abertura na parede da cabine, na altura dos olhos, por onde a radiação do canto medial chega à lente.',
+ A:'O participante encosta os olhos e olha para dentro; a face fica fora, o ambiente controlado fica dentro.',
+ B:'Resolve o problema de escala: controlar o ar ao redor de uma pessoa inteira é caro e demorado. Controlar o ar entre o olho e a lente é barato e rápido.'},
+tampa:{n:'Tampa interna',s:'Tampa',p:{set:[351,236]},a:0,b:1,ev:'Projeto',c:['geo'],r:[],
+ f:'Tampa dentro da cabine que abre o visor só depois que o participante já está encostado.',
+ A:'Mantém a cabine fechada durante o posicionamento e abre no momento da tomada.',
+ B:'Sem ela, o ar da sala entra na cabine enquanto a pessoa se acomoda e desfaz a estabilização conseguida com a janela de coleta.'},
+cabine:{n:'Cabine ProPOM',s:'Cabine',p:{set:[443,162]},a:0,b:1,ev:'Medido',c:['der','umi','refl','sec'],r:[],
+ f:'Caixa cúbica revestida de manta térmica aluminizada, com as arestas vedadas em fita, contendo o ar da medição e o tubo de referência. Isolamento passivo: sem ventilador, sem resistência, sem controle ativo.',
+ A:'Protótipo central da dissertação. O participante fica fora; só o olhar entra, pelo visor de um lado, e a lente da câmera, do outro. Por dentro: veludo preto, desumidificador químico, tubo de referência e termo-higrômetro, com os dois orifícios ocluídos e selados.',
+ B:'Mede-se o que ela atenua: cerca de 93% da oscilação de umidade, fator próximo de 13,5×, e cerca de 85% da oscilação térmica no período do compressor. Constante de tempo em torno de 22 minutos, deriva total de cerca de 2,5 °C, R² = 0,92.'},
+veludo:{n:'Veludo preto interno',s:'Veludo',p:{set:[443,364]},a:0,b:1,ev:'Projeto',c:['refl','sec'],r:[1,8],
+ f:'Veludo preto revestindo o interior da cabine: emissividade alta, reflexão baixa.',
+ A:'Já instalado, cobre a parte de dentro e separa o ar da medição da face aluminizada da manta. A caracterização da radiação refletida com ele é a última aquisição planejada.',
+ B:'Resolve um viés e cria outro. Radiação refletida: a pele não só emite, também espelha o que está em volta, e a câmera soma as duas coisas [1][8]; o veludo absorve em vez de devolver. Mas tecido absorve umidade da sala e devolve para dentro da cabine — é por isso que entra o desumidificador.'},
+cam:{n:'Câmera UTi320E',s:'Câmera',p:{set:[582,236],cad:[300,72]},a:1,b:0,ev:'Em aberto',c:['aq','geo','der','refl','rast','cadf'],r:[11],
+ f:'Termógrafo UNI-T UTi320E: matriz de 320×240 px, campo de 56°×42°, 9 Hz, NETD abaixo de 65 mK, exatidão de ±2 °C, foco mínimo de 0,3 m. Microbolômetro não resfriado.',
+ A:'Montada por fora da parede oposta ao visor: o corpo fica na sala, a tela virada para quem opera, e só a lente entra na cabine por uma abertura vedada com fita. Enquadra o canto medial a 50 cm. As imagens saem por Wi-Fi para uma pasta no PC; em tempo real a câmera só projeta a tela, sem dado radiométrico, então o protocolo trabalha com fotos.',
+ B:'É a maior fonte de viés do conjunto e por isso virou objeto de experimento: sem resfriamento, o sensor deriva com a própria temperatura. Montar o corpo do lado de fora resolve metade do problema e cria outra: o calor do equipamento não aquece o ar da medição, mas o corpo que esquenta o sensor continua exposto à sala. Daí a sala estabilizada contar como controle, a aclimatação de cerca de 40 minutos [11] e a referência na cena para o resíduo.'},
+dist:{n:'Distância de 50 cm',s:'50 cm',p:{set:[434,236]},a:1,b:1,ev:'Literatura',c:['aq','geo'],r:[2,11],
+ f:'Distância foco-objeto fixa entre a lente e o canto medial.',
+ A:'Definida pelo apoio cefálico e pelo visor, igual em todas as tomadas. A 50 cm, cada pixel cobre cerca de 1,7 mm, e a janela de 3×3 px cobre cerca de 5 mm.',
+ B:'Distância é variável de confusão em termografia: muda a leitura e muda o tamanho real do pixel na pele [11]. Travada, ela sai da equação e permite comparar participantes. Registrar a distância é item do checklist TISEM [2].'},
+tubo:{n:'Tubo de referência',s:'Tubo',p:{set:[368,324]},a:0,b:1,ev:'Projeto',c:['rast','der'],r:[7],
+ f:'Tubo de ensaio pintado de preto fosco com água parada, dentro da cabine, com a sonda do Fluke 1524 dentro.',
+ A:'Fica no mesmo quadro da face: a câmera captura canto medial direito, esquerdo e tubo ao mesmo tempo, enquanto a sonda envia a leitura ao computador.',
+ B:'Dá uma temperatura verdadeira dentro de cada imagem, para calcular offset e corrigir a deriva da câmera naquela tomada. O banho de gelo foi descartado por resfriar o setup e aumentar a umidade; o tubo fica em temperatura ambiente. A proposta é usar as duas entradas do 1524, um tubo a cerca de 36 °C e outro ambiente [7].'},
+fluke:{n:'Fluke 1524',s:'Fluke',p:{set:[258,450]},a:0,b:1,ev:'Projeto',c:['rast'],r:[7],
+ f:'Termômetro de referência de bancada, com duas entradas de sonda, fora da cabine.',
+ A:'A sonda entra na cabine e fica no tubo; o aparelho envia a leitura ao computador durante a coleta.',
+ B:'É o elo de rastreabilidade: sem um padrão de referência, a câmera só se compara consigo mesma. Corpo negro comercial ficou fora do orçamento, e este caminho faz o mesmo trabalho para a faixa de interesse [7].'},
+gpro:{n:'Termo-higrômetro da cabine',s:'Govee cabine',p:{set:[492,218]},a:0,b:1,ev:'Medido',c:['umi','sec','compc'],r:[],
+ f:'Govee H5179 dentro da cabine, medindo temperatura e umidade relativa em tempo real.',
+ A:'Mostra a condição interna na hora e grava no UR_TEMP_LOGGER.CSV. A temperatura e a umidade de cada coleta saem da média das leituras vizinhas ao horário da imagem.',
+ B:'É a metade interna do par e o único jeito de saber se a cabine está pronta. Sozinho ele diz o ambiente da medida; junto com o da sala, mede quanto a cabine atenua; e é ele que mostra o desumidificador trabalhando ou saturado.'},
+desum:{n:'Desumidificador químico',s:'Secante',p:{set:[496,334]},a:0,b:1,ev:'Projeto',c:['sec','umi'],r:[],
+ f:'Agente dessecante dentro da cabine, que captura umidade do ar sem motor, sem ruído e sem calor.',
+ A:'Fica junto com o veludo e o tubo de referência, com a cabine fechada e selada. O Govee interno acompanha o efeito.',
+ B:'Fecha o circuito que o veludo abre: o tecido absorve umidade da sala e devolve para dentro, e o dessecante retira. Químico de propósito — um desumidificador elétrico traria motor, calor e vibração para dentro do ambiente de medida, três vieses novos para resolver um.'},
+selo:{n:'Oclusores e selagem',s:'Vedação',p:{set:[545,232]},a:0,b:1,ev:'Projeto',c:['sec','umi','refl'],r:[],
+ f:'Dispositivos que fecham as saídas por dentro, mais filme plástico selando o contorno dos dois orifícios: o do visor e o da lente.',
+ A:'Com tudo fechado, a cabine fica selada. A tampa interna é a parte móvel desse conjunto: abre o visor só no momento da tomada.',
+ B:'Sem vedação, a atenuação medida não se sustenta: o ar da sala entra pelas frestas dos próprios orifícios e desfaz em minutos o que a manta segura. Selar o contorno é o que transforma a caixa num ambiente, em vez de uma caixa com dois furos.'},
+glab:{n:'Termo-higrômetro da sala',s:'Govee sala',p:{set:[222,59]},a:0,b:1,ev:'Medido',c:['umi'],r:[],
+ f:'Govee H5179 na sala, fora da cabine.',
+ A:'Registra em paralelo com o da cabine, minuto a minuto, em séries longas de 48 horas.',
+ B:'É o controle do experimento de atenuação: LAB contra PRO, nas condições com ar, sem ar, modo seco e com desumidificador. O teste de Wilcoxon pareado e o tamanho de efeito saem desse par.'},
+ac:{n:'Ar-condicionado',s:'Ar-cond.',p:{set:[121,57]},a:0,b:0,ev:'Medido',c:['der','umi'],r:[],
+ f:'O aparelho que climatiza a sala, com três modos de operação identificados: seco, frio e ventilação.',
+ A:'O protocolo usa o modo frio e depois desliga o aparelho; a coleta acontece na janela de 10 a 15 minutos seguinte.',
+ B:'É a fonte de oscilação, não a solução: o ciclo do compressor imprime na sala períodos dominantes de 43 a 65 minutos de umidade. Ligado, oscila; desligado, a sala começa a derivar. A janela é o intervalo em que nenhum dos dois atrapalha.'},
+pc:{n:'PC com o ProPOM',s:'ProPOM',p:{set:[102,450]},a:1,b:0,ev:'Projeto',c:['aq','umi','compc'],r:[],
+ f:'Computador da coleta rodando o script ProPOM, baixado do GitHub e executado localmente.',
+ A:'Integra as imagens, o CSV do termo-higrômetro, a biometria e o questionário de cognição respondido durante a aclimatação. Pastas predefinidas: TEMUR, TERMOCSV, TERMOJPG e ANAMNESE. Os dados são pseudonimizados, com código formado por data de nascimento, iniciais, sexo e data e hora da coleta.',
+ B:'Tira do operador as contas e as decisões de momento. O registro acontece durante a coleta e o processamento é disparado por botão no final, então o julgamento não entra no meio da aquisição.'},
+sala:{n:'Sala climatizada',s:'Sala',p:{set:[360,54]},a:0,b:1,ev:'Norma',c:['der','umi','refl','sec'],r:[2,3],
+ f:'A sala onde fica a cabine, com temperatura e umidade estabilizadas antes da coleta.',
+ A:'Faixas de trabalho: 23 a 25 °C e 40 a 60% de umidade relativa, verificadas antes de cada participante.',
+ B:'É a primeira camada de controle e o que as normas de termografia de rastreio já exigem: ambiente estável, sem corrente de ar e sem fonte de calor no campo [3]. A cabine é a segunda camada, para o que a sala não segura [2].'},
+pele:{n:'Pele e emissividade',s:'Pele',p:{cad:[90,72]},a:1,b:0,ev:'Literatura',c:['cadf'],r:[8,9],
+ f:'A superfície que emite. Toda a cadeia começa aqui: a câmera não mede temperatura, mede radiação e converte.',
+ A:'Emissividade fixada em 0,98 para todos os participantes.',
+ B:'Erro de emissividade vira erro de temperatura direto. O valor aceito para a pele é 0,98 [8], e num estudo com 65 voluntários a média medida foi 0,972, sem diferença entre fototipos [9]. É o que justifica um ε único em vez de um por pessoa.'},
+arq:{n:'Os quatro arquivos',s:'4 arquivos',p:{cad:[510,72]},a:1,b:0,ev:'Projeto',c:['cadf'],r:[],
+ f:'De cada aquisição a UTi320E gera quatro arquivos: JSON, CSV, JPG térmico e JPG óptico.',
+ A:'Entram na pasta do PC pelo Wi-Fi da câmera e viram a matéria-prima do processamento.',
+ B:'Nenhum. É o ponto em que o dado sai do equipamento no formato do fabricante, antes de qualquer tratamento.'},
+conv:{n:'Conversor JPG para CSV',s:'Conversor',p:{cad:[510,166]},a:1,b:0,ev:'Em aberto',c:['cadf'],r:[],
+ f:'Ferramenta própria, feita por engenharia reversa, que transforma o JPG térmico da UTi320E em matriz CSV, imagem óptica e imagem térmica, em lote e com escolha de paleta.',
+ A:'Roda offline, pelo GitHub, sem o software nativo da UNI-T.',
+ B:'Contorna a limitação de não haver API da câmera. É também um limite declarado da dissertação: a conversão é reconstruída, não documentada pelo fabricante, e por isso precisa ser verificada contra o CSV que a própria câmera exporta.'},
+mat:{n:'Matriz térmica',s:'Matriz',p:{cad:[300,166]},a:1,b:0,ev:'Projeto',c:['cadf','roi'],r:[],
+ f:'A imagem como número: 320×240 valores de temperatura, um por pixel.',
+ A:'É sobre ela que todo o resto do processamento acontece. Dez imagens por coleta: cinco de olhos abertos e cinco de olhos fechados, em intervalos de 10 segundos.',
+ B:'Nenhum ainda. A matriz carrega todos os vieses do ambiente e do equipamento; é daqui para a frente que eles são tratados.'},
+orb:{n:'Região orbital',s:'Órbita',p:{cad:[90,166]},a:1,b:0,ev:'Projeto',c:['roi'],r:[],
+ f:'A área ao redor do olho, delimitada por referência anatômica.',
+ A:'Definida de modo a existir também com os olhos fechados, e não pela abertura palpebral.',
+ B:'Se a região dependesse do olho aberto, metade das imagens ficaria sem ROI e a comparação entre condições cairia. A classificação automática de olho aberto ou fechado ainda está por implementar e testar.'},
+quad:{n:'Quatro quadrantes',s:'Quadrantes',p:{cad:[90,260]},a:1,b:0,ev:'Projeto',c:['roi'],r:[],
+ f:'A região orbital dividida em quatro, acompanhando a orientação da cabeça.',
+ A:'A ROI vem sempre do quadrante superior medial.',
+ B:'Faz a busca seguir a anatomia mesmo com pequena inclinação da cabeça, em vez de fixar coordenadas na imagem.'},
+win:{n:'Janela de 3×3 px',s:'Janela 3×3',p:{cad:[300,260]},a:1,b:1,ev:'Projeto',c:['roi'],r:[5],
+ f:'Dentro do quadrante superior medial, a janela de nove pixels com a maior média.',
+ A:'Escolhida automaticamente. A janela de 9×9 px foi descartada por abranger área demais; 3×3 cobre cerca de 5 mm a 50 cm.',
+ B:'Padroniza a escolha que normalmente é do operador. A referência do máximo do canto medial é a mesma usada nos estudos de rastreio de febre [5]. Validar essa janela contra a alternativa do lago lacrimal, por ICC, ficou declarado como trabalho futuro.'},
+est:{n:'Estatísticas da ROI',s:'Estatísticas',p:{cad:[510,260]},a:1,b:0,ev:'Projeto',c:['roi','cadf','compc'],r:[],
+ f:'Máximo, mínimo, média, mediana, desvio padrão, variância e amplitude, calculados nos mesmos nove pixels.',
+ A:'Saem para os dois olhos, em cada condição, em cada uma das dez imagens.',
+ B:'A dispersão dentro da janela é um sinal de qualidade: amplitude alta em 3×3 px indica borda, reflexo ou movimento, não fisiologia.'},
+comp:{n:'Compensações',s:'Compensação',p:{cad:[510,354]},a:1,b:1,ev:'Em aberto',c:['compc','rast','cadf'],r:[1,7],
+ f:'Correção dos valores pelo ambiente registrado e pela referência medida.',
+ A:'Entram a temperatura e a umidade do termo-higrômetro no horário da coleta e o offset do tubo de referência.',
+ B:'É aqui que o setup tenta devolver o número ao que ele seria sem interferência. É também o passo menos consolidado: a forma exata da correção precisa ser verificada contra a referência e contra ensaios padronizados [1][7].'},
+eq:{n:'Equalização',s:'Equalização',p:{cad:[300,354]},a:1,b:1,ev:'Projeto',c:['compc','cadf'],r:[2],
+ f:'Todas as amostras levadas a uma mesma condição nominal: 25 °C e 50% de umidade relativa.',
+ A:'Último passo antes de gravar o dado.',
+ B:'Sem isso, duas coletas feitas em dias diferentes não são comparáveis, mesmo dentro das faixas de trabalho. Equivale a declarar a condição de referência que o TISEM exige que se registre [2].'},
+sens:{n:'Sensores e checklist',s:'Sensores',p:{cad:[510,448]},a:0,b:1,ev:'Medido',c:['compc'],r:[],
+ f:'O que entra na compensação além da imagem: CSV do termo-higrômetro, leitura do Fluke, checklist do dia, biometria, sinais vitais e questionário de cognição.',
+ A:'Tudo gravado junto, com o mesmo código de participante e o mesmo horário.',
+ B:'É a aposta metodológica do projeto: se o ambiente é registrado junto com a imagem, a interferência pode ser descontada depois, em vez de exigir laboratório para toda coleta.'},
+rel:{n:'Relatório do participante',s:'Relatório',p:{cad:[90,354]},a:1,b:0,ev:'Projeto',c:['compc','cadf'],r:[],
+ f:'PDF entregue ao participante no fim da coleta.',
+ A:'Traz nome, data de nascimento, a imagem térmica em preto e branco com a ROI marcada e a tabela de temperatura dos olhos direito e esquerdo por condição. Há relatórios parciais, térmico, ambiental e fisiológico, além do completo.',
+ B:'Nenhum. É devolutiva, não medida — e é o que torna a participação algo que a pessoa leva para casa.'},
+csv:{n:'Banco de dados CSV',s:'Banco CSV',p:{cad:[300,448]},a:1,b:0,ev:'Projeto',c:['compc','cadf'],r:[],
+ f:'A tabela que acumula todas as coletas.',
+ A:'Cada linha é uma coleta identificada por código pseudonimizado. Guarda o dado bruto, o compensado e o ambiente.',
+ B:'Nenhum. Mas é o objetivo central desta fase: formar um banco próprio com controle ambiental, em vez de usar base de imagens de terceiros.'}
+};
+const C={
+aq:{n:'Aquisição',v:'set',cor:'A',ev:'Projeto',r:[3],cam:'Participante → canto medial → visor → câmera → PC',
+ e:[['part','olho','a'],['olho','visor','a'],['visor','cam','a'],['cam','pc','a']],
+ f:'O caminho que a radiação percorre, da pele ao arquivo.',
+ A:'Dez imagens por coleta, cinco de olhos abertos e cinco de olhos fechados, em intervalos de 10 segundos, com opção de tomadas extras.',
+ B:'Curto de propósito. Quanto menos ar, vidro e distância entre a pele e a lente, menos coisa há para corrigir depois [3].'},
+geo:{n:'Distância e ângulo',v:'set',cor:'B',ev:'Literatura',r:[2,11],cam:'Apoio e borda fixam a cabeça; visor e tampa fixam o enquadramento; 50 cm até a lente',
+ e:[['altura','part','b'],['borda','part','b'],['tampa','visor','b'],['olho','dist','a'],['dist','cam','a']],
+ f:'A geometria da tomada: onde a cabeça fica, a que distância e em que ângulo.',
+ A:'Altura da pilha e da cadeira, interface de espuma sem pressão sobre a ROI, distância travada em 50 cm.',
+ B:'Duas variáveis de confusão clássicas. A distância muda a leitura e o tamanho do pixel na pele [11]; o ângulo muda a emissividade aparente. Registrar as duas é item do checklist TISEM [2]; aqui elas são fixadas, não só registradas.'},
+rast:{n:'Referência rastreável',v:'set',cor:'K',ev:'Projeto',r:[7],cam:'Fluke 1524 → tubo preto na cena → câmera → compensação',
+ e:[['fluke','tubo','k'],['tubo','cam','k'],['cam','comp','k']],
+ f:'Uma temperatura verdadeira dentro de cada imagem.',
+ A:'A sonda fica no tubo de água parada, pintado de preto fosco, dentro do campo da câmera, junto com os dois cantos mediais.',
+ B:'Ataca o que a aclimatação não resolve: a exatidão de ±2 °C e a deriva residual. Com a referência na própria cena, a correção é por imagem, não por sessão. É o passo que aproxima o conjunto dos ensaios padronizados de desempenho [7].'},
+der:{n:'Deriva do equipamento',v:'set',cor:'V',ev:'Medido',r:[11],cam:'Ar → sala → cabine → câmera; o tubo de referência mede o que sobra',
+ e:[['ac','sala','v'],['sala','cabine','v'],['cabine','cam','v'],['tubo','cam','k'],['cam','pc','a']],
+ f:'O sensor não resfriado muda de leitura conforme a própria temperatura muda.',
+ A:'Experimento dedicado: câmera dentro da cabine sem nenhuma fonte de infravermelho, registrando sozinha. A deriva observada foi atribuída ao equipamento.',
+ B:'É o viés que não aparece na imagem e aparece nos números. A literatura recomenda 30 minutos de estabilização para câmeras de mão [11]; aqui são cerca de 40 minutos de aclimatação, mais a referência na cena para o resíduo.'},
+umi:{n:'Umidade e ar-condicionado',v:'set',cor:'V',ev:'Medido',r:[],cam:'Compressor → sala → cabine; dois termo-higrômetros medem a atenuação',
+ e:[['ac','sala','v'],['sala','glab','vi'],['sala','cabine','v'],['cabine','gpro','vi'],['glab','pc','bi'],['gpro','pc','bi']],
+ f:'O ciclo do compressor faz a umidade da sala oscilar, e a umidade muda a transmissão do infravermelho e a evaporação na pele.',
+ A:'Modo frio, depois desliga, e a coleta acontece na janela de 10 a 15 minutos seguinte.',
+ B:'É o experimento que deu nome ao protótipo: séries pareadas de 48 horas, minuto a minuto, dentro e fora. A cabine atenuou cerca de 93% da oscilação de umidade, fator próximo de 13,5×, e cerca de 85% da oscilação térmica no período do compressor. A autocorrelação das séries inflou os valores de p, então o tamanho de efeito é a medida que vale.'},
+sec:{n:'Vedação e secagem',v:'set',cor:'B',ev:'Projeto',r:[],cam:'Sala → cabine → veludo → desumidificador; oclusores e filme selam os dois orifícios',
+ e:[['sala','cabine','v'],['cabine','veludo','v'],['veludo','desum','v'],['desum','gpro','bi'],['selo','cabine','b']],
+ f:'Como o ar de dentro da cabine é mantido fechado e seco.',
+ A:'Oclusores fecham as saídas por dentro; filme plástico sela o contorno dos dois orifícios; o desumidificador químico retira a umidade que o veludo traz; o Govee interno mostra em tempo real se está pronto para coletar.',
+ B:'É a cadeia que sustenta o número da atenuação. O veludo resolve a radiação refletida e cria um problema de umidade; o dessecante resolve esse; a selagem impede que as frestas desfaçam os dois. Cada peça aqui existe por causa da anterior.'},
+refl:{n:'Radiação refletida',v:'set',cor:'V',ev:'Projeto',r:[1,8],cam:'Sala → pele → câmera; veludo preto absorve o que reflete dentro da cabine',
+ e:[['sala','olho','v'],['olho','cam','a'],['cabine','veludo','b'],['veludo','cam','b']],
+ f:'A câmera soma o que a pele emite e o que a pele reflete do ambiente.',
+ A:'Interior forrado de veludo preto; esta é a última aquisição planejada da caracterização da cabine.',
+ B:'Com emissividade de 0,98, cerca de 2% do que chega à lente é reflexo do entorno [8]. Dentro de uma caixa fechada e clara, esse entorno é a própria caixa; o veludo troca uma superfície refletora por uma absorvedora. Controlar a radiação refletida é requisito básico de termografia médica [1].'},
+cadf:{n:'Do fóton ao dado',v:'cad',cor:'A',ev:'Projeto',r:[],cam:'Pele → câmera → arquivos → conversor → matriz → ROI → estatísticas → compensação → equalização → relatório e banco',
+ e:[['pele','cam','a'],['cam','arq','a'],['arq','conv','a'],['conv','mat','a'],['mat','orb','a'],['orb','quad','a'],['quad','win','a'],['win','est','a'],['est','comp','a'],['comp','eq','a'],['eq','rel','a'],['eq','csv','a']],
+ f:'A cadeia inteira, da radiação emitida pela pele até a linha gravada na tabela.',
+ A:'Tudo roda localmente, offline, com os scripts baixados do GitHub.',
+ B:'A cadeia explícita é o produto da dissertação. Cada caixa é um ponto onde uma decisão pode ser auditada, refeita por outra pessoa e comparada.'},
+roi:{n:'ROI do canto medial',v:'cad',cor:'A',ev:'Projeto',r:[5],cam:'Matriz → região orbital → quadrantes → janela 3×3 → estatísticas',
+ e:[['mat','orb','a'],['orb','quad','a'],['quad','win','a'],['win','est','a']],
+ f:'Como se sai de uma imagem de 76.800 pixels para nove.',
+ A:'Região orbital por referência anatômica, quatro quadrantes acompanhando a orientação da cabeça, e a janela de 3×3 px de maior média no quadrante superior medial.',
+ B:'Tira do operador a escolha do pixel, que é onde entra o viés mais silencioso da termografia. O ponto escolhido é o mesmo que a literatura de rastreio usa [5].'},
+compc:{n:'Compensações',v:'cad',cor:'K',ev:'Em aberto',r:[1,2],cam:'Sensores e referência → compensação → equalização a 25 °C e 50% → relatório e banco',
+ e:[['sens','comp','k'],['est','comp','a'],['comp','eq','k'],['eq','rel','a'],['eq','csv','a']],
+ f:'O desconto do ambiente, feito depois da coleta, com o ambiente registrado junto.',
+ A:'Temperatura e umidade da hora da coleta, offset da referência, e equalização de todas as amostras a 25 °C e 50% de umidade relativa.',
+ B:'É a tese do projeto em uma caixa: se o ambiente é medido junto, a coleta pode sair do laboratório. Também é o passo mais aberto, o que precisa ser validado contra a referência e contra as normas [1][2].'}
+};
+const SEQ=[
+{t:'Sala estabilizada',v:'set',c:'umi',ev:'Norma',r:[3],de:[],
+ e:[['ac','sala','b'],['sala','glab','bi']],
+ curto:'O ar-condicionado leva a sala para 23–25 °C e 40–60% de umidade, no modo frio.',
+ oque:'Antes de qualquer participante, a sala é climatizada e as faixas são conferidas nos dois termo-higrômetros. A cabine fica fechada, com os orifícios ocluídos por dentro, o contorno selado com filme e o desumidificador químico trabalhando lá dentro.',
+ porque:'Ambiente estável, sem corrente de ar e sem fonte de calor no campo é o requisito básico de termografia de rastreio [3]. A cabine é a segunda camada; sem a primeira, ela trabalha contra uma sala em deriva.'},
+{t:'Câmera ligada',v:'set',c:'der',ev:'Literatura',r:[11],de:[0],
+ e:[['cabine','cam','b']],
+ curto:'A câmera fica cerca de 40 minutos ligada dentro da cabine antes da primeira imagem.',
+ oque:'O termógrafo é ligado e estabiliza dentro da cabine, junto com o ambiente de medida.',
+ porque:'Microbolômetro não resfriado deriva com a própria temperatura. A literatura conclui que 30 minutos bastam para câmeras de mão [11]; aqui o protocolo usa cerca de 40, medidos em experimento próprio de deriva.'},
+{t:'Chegada e cadastro',v:'set',c:null,ev:'Projeto',r:[],de:[],
+ e:[['part','pc','a']],
+ curto:'Cadastro, dados biométricos e código pseudonimizado.',
+ oque:'O participante chega e o ProPOM registra cadastro e biometria. O código vem da data de nascimento, das iniciais, do sexo e da data e hora da coleta.',
+ porque:'Pseudonimizado, não anônimo: é preciso reencontrar a mesma pessoa em coletas futuras sem guardar o nome na tabela de dados.'},
+{t:'Checklist do dia',v:'set',c:null,ev:'Norma',r:[2],de:[2],
+ e:[['part','pc','a']],
+ curto:'Maquiagem, sol na véspera, exercício intenso, sono, banho quente, gripe na última semana.',
+ oque:'Sete perguntas objetivas e um campo livre, respondidas antes da aclimatação.',
+ porque:'Cada um desses itens muda a perfusão da pele ou a sua superfície. O que não dá para controlar, registra-se: é exatamente o que o checklist TISEM pede que acompanhe cada medida [2].'},
+{t:'Lavagem do rosto',v:'set',c:null,ev:'Norma',r:[2],de:[],
+ e:[['part','olho','a']],
+ curto:'Água filtrada e sabonete neutro, sem esfregar, e secagem sem atrito.',
+ oque:'O participante lava o rosto antes de começar a aclimatar, com sabonete que não irrita os olhos.',
+ porque:'Creme, maquiagem e oleosidade mudam a emissividade aparente da pele. Esfregar muda a perfusão local, que é justamente o que se quer medir.'},
+{t:'Aclimatação',v:'set',c:null,ev:'Norma',r:[2,3],de:[4],
+ e:[['sala','part','b'],['part','pc','a']],
+ curto:'O participante aclimata na sala e responde o questionário de cognição no PC.',
+ oque:'Tempo parado na sala climatizada. Durante a espera, responde o questionário de autodeclaração no computador do laboratório.',
+ porque:'A pele leva tempo para entrar em equilíbrio com o ambiente, e as normas de rastreio exigem esse intervalo antes da medida [3]. Aproveitar a espera para o questionário tira uma etapa do caminho crítico.'},
+{t:'Posicionamento',v:'set',c:'geo',ev:'Literatura',r:[11],de:[],
+ e:[['borda','part','b'],['part','olho','a'],['olho','visor','a'],['visor','cam','a']],
+ curto:'Face na espuma, olhos no visor, 50 cm até a lente. A tampa interna abre.',
+ oque:'O participante senta, encosta a face na interface de espuma e o braço flexível acerta a posição; só então a tampa interna abre a passagem para a câmera.',
+ porque:'Distância e ângulo travados tiram da conta a variável que mais desloca a leitura [11]. A tampa evita que o ar da sala entre enquanto a pessoa se acomoda.'},
+{t:'Ar-condicionado desligado',v:'set',c:'umi',ev:'Medido',r:[],de:[0],
+ e:[['ac','sala','v'],['sala','cabine','v'],['cabine','gpro','bi']],
+ curto:'Desligar o ar abre a janela de coleta: 10 a 15 minutos.',
+ oque:'O aparelho é desligado e a coleta acontece no intervalo seguinte, com o termo-higrômetro da cabine registrando.',
+ porque:'Ligado, o compressor imprime oscilação com período de 43 a 65 minutos. Desligado, a sala começa a derivar. A janela é o intervalo em que a cabine ainda segura as duas coisas: atenuação de cerca de 93% na umidade, constante de tempo em torno de 22 minutos.'},
+{t:'Aquisição',v:'set',c:'aq',ev:'Projeto',r:[],de:[6],
+ e:[['olho','cam','a'],['cam','pc','a']],
+ curto:'Dez imagens: cinco de olhos abertos e cinco de olhos fechados, a cada 10 segundos.',
+ oque:'A câmera captura em time-lapse, com opção de tomadas extras. As imagens saem por Wi-Fi para a pasta do PC.',
+ porque:'Repetição dá dispersão, e dispersão é o que permite dizer se a diferença entre dois participantes é maior que o ruído da própria medida.'},
+{t:'Ambiente registrado',v:'set',c:'rast',ev:'Projeto',r:[7],de:[8],
+ e:[['glab','pc','bi'],['gpro','pc','bi'],['fluke','tubo','k'],['tubo','cam','k']],
+ curto:'Termo-higrômetros e tubo de referência gravam junto com a imagem.',
+ oque:'Temperatura e umidade de dentro e de fora vão para o CSV; o tubo de referência aparece no mesmo quadro da face, com a sonda do Fluke enviando a leitura ao computador.',
+ porque:'Sem o ambiente gravado no mesmo horário, não há como descontá-lo depois. Sem referência na cena, não há como saber quanto a câmera deslocou naquela tomada [7].'},
+{t:'Processamento',v:'cad',c:'roi',ev:'Projeto',r:[5],de:[],
+ e:[['cam','arq','a'],['arq','conv','a'],['conv','mat','a'],['mat','orb','a'],['orb','quad','a'],['quad','win','a'],['win','est','a']],
+ curto:'Conversão para matriz, região orbital, quadrantes, janela 3×3 e estatísticas.',
+ oque:'Disparado por botão no fim da coleta. O conversor próprio transforma o JPG térmico em matriz; a ROI é localizada por referência anatômica e a janela de maior média é escolhida automaticamente.',
+ porque:'Processar no fim, e não durante, impede que o resultado parcial influencie a condução da coleta. A escolha automática do pixel tira o viés do operador [5].'},
+{t:'Compensação e relatório',v:'cad',c:'compc',ev:'Em aberto',r:[1,2],de:[10],
+ e:[['sens','comp','k'],['comp','eq','k'],['eq','rel','a'],['eq','csv','a']],
+ curto:'Desconto do ambiente, equalização a 25 °C e 50%, PDF ao participante e linha no banco.',
+ oque:'As estatísticas são corrigidas pelo ambiente e pela referência, equalizadas para a condição nominal e gravadas. O participante sai com um PDF: imagem com a ROI marcada e tabela dos dois olhos.',
+ porque:'É o passo que torna comparáveis coletas de dias diferentes [2] e o menos consolidado da cadeia: a forma exata da correção ainda precisa ser validada contra a referência [1].'}
+];
+/* FIM DO BLOCO DE DADOS */
+
+/* Raio aproximado de cada peça [horizontal, vertical], para as setas tocarem o contorno. */
+const R={part:[56,68],olho:[13,9],altura:[90,8],desum:[44,16],selo:[12,14],borda:[13,30],visor:[7,25],tampa:[6,31],cabine:[70,12],veludo:[70,8],cam:{set:[36,26],cad:[76,29]},dist:[104,6],tubo:[10,28],fluke:[62,20],gpro:[22,15],glab:[22,15],ac:[65,17],pc:[62,20],sala:[90,18],pele:[76,29],arq:[76,29],conv:[76,29],mat:[76,29],orb:[76,29],quad:[76,29],win:[76,29],est:[76,29],comp:[76,29],eq:[76,29],sens:[76,29],rel:[76,29],csv:[76,29]};
+const VN={set:'Setup',cad:'Cadeia de medição'},VD={set:'do setup',cad:'da cadeia de medição'};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const card=$('#card'),arrows=$('#arrows');
+const st={v:'set',m:'tudo',sel:null,seq:null};
+const RF=t=>t.replace(/\[(\d+)\]/g,'<a class="rf" href="#r$1">[$1]</a>');
+const SL=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
+const PILL=e=>`<span class="ev ev-${SL(e)}">${e}</span>`;
+const REFS=a=>a.length?`<p class="fonte">Referências: ${a.map(n=>`<a href="#r${n}">${n}</a>`).join(', ')}</p>`:'';
+const CC={A:'',B:' b',V:' v',K:' k'};
+const CHIP=k=>`<button class="chip${CC[C[k].cor]}" data-go="${k}">${C[k].n}</button>`;
+
+function rad(k,ux,uy){let r=R[k];if(!Array.isArray(r))r=r[st.v];return 1/Math.hypot(ux/r[0],uy/r[1])}
+function drawArrows(){
+ let list=null,trail=[],dflt='a';const sq=!!st.seq;
+ if(sq){
+  const s=SEQ[st.seq.i],k=new Set(s.e.map(e=>e[0]+'>'+e[1]));list=s.e;
+  for(const j of s.de)if(SEQ[j].v===s.v)for(const e of SEQ[j].e){const id=e[0]+'>'+e[1];if(!k.has(id)){k.add(id);trail.push(e)}}
+ }else if(st.sel&&st.sel.t==='c'){list=C[st.sel.id].e;dflt=C[st.sel.id].cor.toLowerCase()}
+ if(!list){arrows.innerHTML='';return 0}
+ let h='',miss=0,n=0;
+ const edge=(a,b,k,pad)=>{const x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1,ux=x/m,uy=y/m,r=rad(k,ux,uy)+pad;return[a[0]+ux*r,a[1]+uy*r]};
+ const one=(x,y,t,cls,sty)=>{
+  const p=S[x].p[st.v],q=S[y].p[st.v];if(!p||!q)return false;
+  const dx=q[0]-p[0],dy=q[1]-p[1],cx=(p[0]+q[0])/2-dy*.2,cy=(p[1]+q[1])/2+dx*.2;
+  const a=edge(p,[cx,cy],x,2),b=edge(q,[cx,cy],y,7);
+  const col=(t||dflt)[0],inp=!!t&&t.includes('i');
+  h+=`<path class="ar ${col}${inp?' i':''}${cls}"${sty} marker-end="url(#m${col})" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}"/>`;
+  return true;
+ };
+ for(const [x,y,t] of trail)one(x,y,t,' tr','');
+ for(const [x,y,t] of list)if(!one(x,y,t,sq?' sq':'',sq?` style="--d:${(n++*.45).toFixed(2)}s"`:''))miss++;
+ arrows.innerHTML=h;return sq?0:miss;
+}
+
+function drawCard(miss){
+ const sel=st.sel;let h;
+ if(st.seq)h=seqCard();
+ else if(!sel){
+  h=`<p class="tipo">Resumo</p><h2>Como ler o mapa</h2><p class="lead2">${RF('Duas vistas. O <b>Setup</b> é o corte lateral da coleta: o participante fica fora da cabine e só encosta os olhos no visor, e a câmera olha o canto medial a 50 cm. A <b>Cadeia de medição</b> é o que acontece com o número depois, da radiância ao relatório. Os circuitos em vermelho são os vieses que o setup existe para controlar.')}</p><button class="seqgo" data-seq>${PLAYIC}Sequência da coleta</button><h3>Circuitos</h3><ul class="ov">${Object.keys(C).map(k=>`<li>${CHIP(k)}<span class="cam">${C[k].cam}</span></li>`).join('')}</ul><p class="fonte">Toque numa peça para ver o que ela é, o que faz no protocolo e qual viés ela controla.</p>`;
+ }else if(sel.t==='s'){
+  const d=S[sel.id],vs=Object.keys(d.p);
+  h=`<p class="tipo">Peça · ${vs.length>1?'nas duas vistas':'vista '+VD[vs[0]]}</p><h2>${d.n}</h2><p class="sig">No mapa: ${d.s}</p><h3>O que é</h3><p>${RF(d.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(d.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(d.ev)}</h3><p>${RF(d.B)}</p>${d.c.length?`<h3>Circuitos</h3><div class="bx">${d.c.map(CHIP).join('')}</div>`:''}${REFS(d.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }else{
+  const c=C[sel.id],o=st.v==='set'?'cad':'set';
+  h=`<p class="tipo">Circuito</p><h2>${c.n}</h2><p class="cam">${c.cam}</p><h3>O que é</h3><p>${RF(c.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(c.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(c.ev)}</h3><p>${RF(c.B)}</p>${miss?`<p class="nota">Parte deste circuito está na vista ${VD[o]}. <button class="lnk" data-view="${o}">Ver ${VN[o].toLowerCase()}</button></p>`:''}${REFS(c.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }
+ card.innerHTML=h;
+}
+
+let shown=null;
+function render(){
+ if(st.seq)st.v=SEQ[st.seq.i].v;
+ for(const v of ['set','cad'])$('#v-'+v).style.display=st.v===v?'':'none';
+ if(shown&&shown!==st.v){const g=$('#v-'+st.v);g.classList.remove('fadein');void g.getBoundingClientRect();g.classList.add('fadein')}
+ shown=st.v;
+ $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.v));
+ $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
+ const cs=!st.seq&&st.sel&&st.sel.t==='c'?st.sel.id:null;
+ $$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cs));
+ const ed=st.seq?SEQ[st.seq.i].e:cs?C[cs].e:null,nodes=ed?new Set(ed.flatMap(e=>[e[0],e[1]])):null,on={};
+ for(const k in S){const d=S[k];on[k]=nodes?nodes.has(k):st.m==='tudo'||(st.m==='a'&&!!d.a)||(st.m==='b'&&!!d.b)||(st.m==='ab'&&!!d.a&&!!d.b)}
+ $$('.s').forEach(el=>{const k=el.dataset.id;el.classList.toggle('dim',!on[k]);el.classList.toggle('sel',!!(st.sel&&st.sel.t==='s'&&st.sel.id===k))});
+ $$('[data-l]').forEach(el=>el.classList.toggle('dim',!on[el.dataset.l]));
+ drawCard(drawArrows());
+ seqBar();
+}
+
+function pick(sel){
+ stopTimer();st.seq=null;
+ st.sel=sel;
+ if(sel&&sel.t==='c')st.v=C[sel.id].v;
+ render();
+}
+
+$$('.s').forEach(el=>{
+ const d=S[el.dataset.id];
+ if(d.a)el.dataset.a='';
+ if(d.b)el.dataset.b='';
+ el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',d.n);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick({t:'s',id:el.dataset.id})}});
+});
+$$('.s,.hit,.hitl,.lb').forEach(el=>el.addEventListener('click',()=>pick({t:'s',id:el.dataset.id||el.dataset.h||el.dataset.l})));
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>{if(st.seq){stopTimer();st.seq=null}st.v=b.dataset.v;render()}));
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{if(st.seq){stopTimer();st.seq=null}st.m=b.dataset.m;if(st.sel&&st.sel.t==='c')st.sel=null;render()}));
+$$('[data-c]').forEach(b=>b.addEventListener('click',()=>pick(st.sel&&st.sel.t==='c'&&st.sel.id===b.dataset.c?null:{t:'c',id:b.dataset.c})));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){
+  pick({t:'c',id:b.dataset.go});
+  const ch=$('.chips'),cb=ch.querySelector(`[data-c="${b.dataset.go}"]`);
+  ch.scrollLeft+=cb.getBoundingClientRect().left-ch.getBoundingClientRect().left-(ch.clientWidth-cb.clientWidth)/2;
+  if(innerWidth<900)$('#map').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+ }
+ else if(b.dataset.view){st.v=b.dataset.view;render()}
+ else if('seq' in b.dataset)seqStart();
+ else if('home' in b.dataset)pick(null);
+});
+/* Sequência da coleta */
+const DUR=8000;let timer=null;
+const IC={play:'M4 2.5v11l9-5.5z',pause:'M4 2.5h3v11H4zM9 2.5h3v11H9z',again:'M8 2.5a5.5 5.5 0 1 0 5.4 4.5h-1.6A4 4 0 1 1 8 4v2.2l3.2-2.9L8 .4z'};
+const PLAYIC=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${IC.play}"/></svg>`;
+function stopTimer(){clearTimeout(timer);timer=null}
+function arm(){stopTimer();if(!st.seq||!st.seq.play)return;timer=setTimeout(()=>{if(!st.seq)return;if(st.seq.i<SEQ.length-1){st.seq.i++;render();arm()}else{st.seq.play=false;seqBar()}},DUR)}
+function seqGo(i,play){stopTimer();st.sel=null;st.seq={i:Math.max(0,Math.min(SEQ.length-1,i)),play:!!play};render();arm()}
+function seqStart(){seqGo(0,!calm);if(innerWidth<900)$('#map').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+function seqCard(){const s=SEQ[st.seq.i];return `<p class="tipo">Sequência da coleta · passo ${st.seq.i+1} de ${SEQ.length}</p><h2>${s.t}</h2><h3 class="hc">O que acontece</h3><p>${RF(s.oque)}</p><h3 class="he">Por quê</h3><p>${RF(s.porque)}</p><p class="evl">Nível ${PILL(s.ev)}</p>${REFS(s.r)}<div class="bx">${s.c?`<button class="lnk" data-go="${s.c}">Ver o circuito completo</button>`:''}<button class="lnk" data-home>Sair da sequência</button></div>`}
+function seqBar(){
+ const on=!!st.seq;$('#seqgo').hidden=on;$('#seqon').hidden=!on;$('#hint').hidden=on;if(!on)return;
+ const i=st.seq.i,n=SEQ.length,s=SEQ[i],end=i===n-1&&!st.seq.play;
+ $('#sct').textContent=`Passo ${i+1} de ${n}`;
+ $('#sfill').style.width=((i+1)/n*100)+'%';
+ $('#scap').innerHTML=`<b>${s.t}.</b> ${s.curto}`;
+ $('#sprev').disabled=i===0;$('#snext').disabled=i===n-1;
+ $('#splayi').setAttribute('d',st.seq.play?IC.pause:end?IC.again:IC.play);
+ $('#splay').setAttribute('aria-label',st.seq.play?'Pausar':end?'Recomeçar':'Reproduzir');
+}
+$('#seqgo').addEventListener('click',seqStart);
+$('#sprev').addEventListener('click',()=>{if(st.seq)seqGo(st.seq.i-1,false)});
+$('#snext').addEventListener('click',()=>{if(st.seq)seqGo(st.seq.i+1,false)});
+$('#splay').addEventListener('click',()=>{if(!st.seq)return;if(st.seq.play){st.seq.play=false;stopTimer();seqBar()}else if(st.seq.i===SEQ.length-1)seqGo(0,true);else{st.seq.play=true;arm();seqBar()}});
+$('#sx').addEventListener('click',()=>pick(null));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.seq&&st.seq.play){st.seq.play=false;stopTimer();seqBar()}});
+if(/\/conjecturas\//i.test(location.pathname))$('#volta').hidden=false;
+render();
+}
+</script>
+</body>
+</html>

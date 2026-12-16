@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuitos do TOC e o locus coeruleus</title>
+<meta name="claude:search" content="Mapa interativo do encéfalo em vista lateral e medial, no estilo de um atlas de neuroanatomia. Tocar numa estrutura mostra sua função, os circuitos do transtorno obsessivo-compulsivo de que ela participa e o papel do locus coeruleus. Os circuitos aparecem como setas animadas, com nível de evidência e referências com DOI.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181b;--mute:#5d6168;--line:#dcdde1;--band:#f3f1ed;--brain:#fbfaf8;--edge:#b5afa6;--a:#c4283f;--at:#f8dce2;--b:#1766d1;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff6d86;--at:#4b1f2a;--b:#6aa8ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121315;--ink:#ecebe7;--mute:#a4a7ad;--line:#2e3137;--band:#1a1c1f;--brain:#212328;--edge:#5a5f68;--a:#ff6d86;--at:#4b1f2a;--b:#6aa8ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:18px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.rf{color:var(--mute);text-decoration:none;font-size:.85em}
+.ev{font:600 13px/1.4 var(--sans);padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.ev-moderada{border-color:var(--b);color:var(--b)}.ev-contra{border-color:var(--a);color:var(--a)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+<style>.top{padding-block:28px 18px}.top h1{font-size:clamp(32px,5.4vw,50px);max-width:17ch}.lede{font-size:17px;max-width:64ch;margin-top:12px}.volta{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;color:var(--b);text-decoration:none;font-size:15px}.volta[hidden]{display:none}</style>
+<a class="volta" id="volta" href="../index.html" hidden>← Todas as conjecturas</a>
+<h1>Circuitos do TOC e o locus coeruleus</h1>
+<p class="lede">O TOC roda em cinco laços córtico-estriado-tálamo-corticais <a class="rf" href="#r1">[1]</a>. O locus coeruleus não faz parte desses laços, mas conversa com várias das suas estações. A ponte mais sólida é o freio motor; o principal dado contra vem dos remédios.</p>
+</header>
+
+<section class="band">
+<style>
+.band{background:var(--band);border-block:1px solid var(--line);padding-block:16px 22px}
+.app{display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:14px}}
+@media(max-width:600px){#map{width:calc(100% + 36px);margin-inline:-18px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+.sa{background:var(--at);border:2px solid var(--a)}.sb{border:3px solid var(--b)}.sab{background:var(--at);border:3px solid var(--b)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1.5px var(--a)}
+.chip.b[aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1.5px var(--b)}
+#map{width:100%;height:auto;max-height:70vh;display:block;margin-inline:auto}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.cx,.cb,.bs{fill:var(--brain);stroke:var(--edge);stroke-width:2}
+.su,.fol{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.55}
+.v4{fill:var(--band);stroke:var(--edge);stroke-width:1.2}
+.cc{fill:var(--line);stroke:var(--edge);stroke-width:1}
+.s{fill:var(--brain);stroke:var(--edge);stroke-width:2;cursor:pointer;transition:opacity .25s}
+.s[data-a]{fill:var(--at);stroke:var(--a)}
+.s[data-b]{stroke:var(--b);stroke-width:4}
+.s[data-b]:not([data-a]){fill:var(--b)}
+.deep{stroke-dasharray:6 4}
+.dim{opacity:.15}
+.s.sel{stroke-width:5.5;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.35}}
+.lb{font:600 24px var(--sans);fill:var(--ink);text-anchor:middle;cursor:pointer;paint-order:stroke;stroke:var(--brain);stroke-width:5px;stroke-linejoin:round;transition:opacity .25s}
+.lbb{fill:var(--b);font-weight:800}
+.st{text-anchor:start}.en{text-anchor:end}
+.lm{font:italic 22px var(--serif);fill:var(--mute);text-anchor:middle;pointer-events:none}
+.ld{stroke:var(--mute);stroke-width:1.3;fill:none;transition:opacity .25s}
+.hit{fill:transparent;cursor:pointer}
+.ar{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 7;animation:flow 1.1s linear infinite;pointer-events:none}
+.ar.in{stroke-dasharray:2 7}.ar.a{stroke:var(--a)}.ar.b{stroke:var(--b)}
+.ma{fill:var(--a)}.mb{fill:var(--b)}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:clamp(24px,3vw,30px)}
+.card h3{font:650 15px/1.3 var(--sans);margin:16px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tipo{font-size:14px;color:var(--mute);margin-bottom:4px}
+.sig,.cam{color:var(--mute);margin-top:4px}
+.lead2{margin-top:8px}
+.ha::before,.hb::before{content:"";width:12px;height:12px;border-radius:50%;flex:none}
+.ha::before{background:var(--at);border:2px solid var(--a)}.hb::before{border:3px solid var(--b)}
+.fonte{font-size:14px;color:var(--mute);margin-top:14px}
+.fonte a{color:var(--b)}
+.lnk{margin-top:14px;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px;cursor:pointer}
+.nota{margin-top:12px;font-size:15px}
+.ov{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.ov li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ov .cam{margin:0;font-size:14px}
+.bx{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<div class="wrap app">
+<div class="mapcol">
+<div class="ctl">
+<div class="seg" role="group" aria-label="Vista"><button data-v="lat">Vista lateral</button><button data-v="med">Vista medial</button></div>
+<div class="seg" role="group" aria-label="Destacar"><button data-m="tudo">Tudo</button><button data-m="a"><i class="sw sa"></i>TOC</button><button data-m="b"><i class="sw sb"></i>LC</button><button data-m="ab"><i class="sw sab"></i>Os dois</button></div>
+</div>
+<div class="chips" role="group" aria-label="Circuitos">
+<button class="chip" data-c="sm">Sensório-motor</button>
+<button class="chip" data-c="af">Afetivo</button>
+<button class="chip" data-c="cv">Cognitivo ventral</button>
+<button class="chip" data-c="cdor">Cognitivo dorsal</button>
+<button class="chip" data-c="fl">Fronto-límbico</button>
+<button class="chip" data-c="par">Rede de parada</button>
+<button class="chip b" data-c="laco">LC ↔ córtex</button>
+</div>
+<svg id="map" viewBox="0 0 640 520" aria-label="Mapa do encéfalo com estruturas clicáveis">
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="ma" d="M0 0L10 5L0 10z"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="mb" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<g id="v-lat">
+<ellipse class="cb" cx="500" cy="394" rx="86" ry="52"/>
+<path class="fol" d="M430 382Q500 362 576 384M426 402Q500 382 584 406M438 422Q500 404 572 424"/>
+<path class="bs" d="M378 346L432 340C440 358 442 376 438 392C448 412 446 436 436 448C432 470 430 492 426 512L392 512C390 492 388 470 386 450C372 436 368 410 380 392C376 378 375 362 378 346Z"/>
+<path class="cx" d="M70 245C66 170 120 100 210 76C280 56 380 50 450 64C530 82 590 140 600 225C606 275 588 305 548 322C510 336 450 342 380 349C320 355 260 356 222 340C200 330 198 308 214 298C180 296 130 292 104 280C84 270 72 260 70 245Z"/>
+<path class="su" d="M218 298C270 280 340 262 420 238M372 56C362 110 350 160 330 222M120 150C170 130 230 118 300 110M110 205C160 194 220 186 280 182M250 318C320 305 400 292 480 285"/>
+<ellipse class="s" data-id="ams" cx="285" cy="80" rx="52" ry="15" transform="rotate(-8 285 80)"/>
+<ellipse class="s" data-id="cpfdl" cx="175" cy="150" rx="58" ry="33" transform="rotate(-12 175 150)"/>
+<ellipse class="s" data-id="gfi" cx="160" cy="234" rx="50" ry="23" transform="rotate(-6 160 234)"/>
+<ellipse class="s" data-id="cof" cx="140" cy="280" rx="44" ry="10" transform="rotate(5 140 280)"/>
+<path class="s deep" data-id="cd" d="M236 205C236 186 256 176 278 178C320 172 360 170 392 180C404 186 402 196 390 196C356 192 318 196 296 214C282 226 238 228 236 205Z"/>
+<ellipse class="s deep" data-id="pt" cx="300" cy="238" rx="40" ry="22"/>
+<ellipse class="s deep" data-id="gp" cx="348" cy="258" rx="16" ry="11"/>
+<ellipse class="s deep" data-id="tal" cx="398" cy="226" rx="30" ry="20"/>
+<ellipse class="s deep" data-id="nst" cx="394" cy="262" rx="10" ry="7"/>
+<ellipse class="s deep" data-id="acc" cx="240" cy="252" rx="15" ry="11"/>
+<ellipse class="s deep" data-id="amg" cx="262" cy="324" rx="18" ry="12"/>
+<ellipse class="s" data-id="lc" cx="428" cy="410" rx="8" ry="6"/>
+<ellipse class="hit" data-h="cof" cx="140" cy="280" rx="46" ry="20"/>
+<circle class="hit" data-h="gp" cx="348" cy="258" r="16"/>
+<circle class="hit" data-h="nst" cx="394" cy="262" r="16"/>
+<circle class="hit" data-h="acc" cx="240" cy="252" r="16"/>
+<circle class="hit" data-h="amg" cx="262" cy="324" r="19"/>
+<circle class="hit" data-h="lc" cx="428" cy="410" r="18"/>
+<text class="lb" data-l="ams" x="285" y="88">AMS</text>
+<text class="lb" data-l="cpfdl" x="175" y="158">CPFDL</text>
+<text class="lb" data-l="gfi" x="160" y="242">GFI</text>
+<path class="ld" data-l="cof" d="M132 291L124 305"/>
+<text class="lb" data-l="cof" x="118" y="327">COF</text>
+<text class="lb" data-l="cd" x="336" y="164">Cd</text>
+<text class="lb" data-l="pt" x="298" y="246">Pt</text>
+<path class="ld" data-l="gp" d="M352 270L358 278"/>
+<text class="lb" data-l="gp" x="364" y="299">GP</text>
+<text class="lb" data-l="tal" x="398" y="234">Tál</text>
+<text class="lb st" data-l="nst" x="412" y="281">NST</text>
+<text class="lb" data-l="acc" x="240" y="289">Acc</text>
+<text class="lb st" data-l="amg" x="286" y="333">Amg</text>
+<path class="ld" data-l="lc" d="M366 412L419 410"/>
+<text class="lb lbb en" data-l="lc" x="362" y="419">LC</text>
+<text class="lm" x="540" y="460">cerebelo</text>
+</g>
+<g id="v-med" style="display:none">
+<ellipse class="cb" cx="548" cy="374" rx="82" ry="54"/>
+<path class="fol" d="M480 364Q548 344 622 364M476 382Q548 362 626 384M484 402Q548 386 614 404"/>
+<path class="bs" d="M404 290L462 290C468 306 467 322 462 330C474 350 474 378 462 388C458 412 456 448 452 500L418 500C416 450 414 414 410 390C392 378 388 350 398 334C400 318 401 304 404 290Z"/>
+<path class="v4" d="M466 336L494 357L466 380Z"/>
+<path class="cx" d="M72 248C64 165 125 98 215 74C295 52 385 50 455 66C535 86 588 145 596 222C602 268 582 302 545 310C520 314 495 306 470 298C450 292 428 290 410 290L330 292C298 294 270 300 246 306C196 318 140 314 106 298C86 288 74 270 72 248Z"/>
+<path class="su" d="M160 176C200 134 275 112 360 110C430 110 488 126 518 152M505 128C520 175 538 225 546 300M546 290C566 282 584 268 594 252"/>
+<path class="cc" d="M204 206C204 170 262 142 345 140C420 138 475 158 480 192C482 210 466 214 456 204C444 184 404 172 345 172C282 172 246 190 238 208C230 226 206 226 204 206Z"/>
+<text class="lm" x="352" y="163">corpo caloso</text>
+<path class="s" data-id="cca" d="M196 214C186 158 236 116 318 106L326 132C262 142 226 176 226 214Z"/>
+<ellipse class="s" data-id="cpfvm" cx="142" cy="252" rx="52" ry="32"/>
+<ellipse class="s" data-id="ams" cx="330" cy="82" rx="56" ry="15"/>
+<ellipse class="s deep" data-id="cd" cx="296" cy="224" rx="28" ry="17"/>
+<ellipse class="s deep" data-id="tal" cx="400" cy="228" rx="40" ry="23"/>
+<ellipse class="s deep" data-id="acc" cx="282" cy="268" rx="15" ry="10"/>
+<ellipse class="s deep" data-id="nst" cx="434" cy="272" rx="10" ry="7"/>
+<ellipse class="s deep" data-id="gp" cx="412" cy="306" rx="12" ry="7"/>
+<ellipse class="s deep" data-id="amg" cx="318" cy="322" rx="18" ry="12"/>
+<rect class="s" data-id="rafe" x="428" y="312" width="8" height="150" rx="4"/>
+<ellipse class="s" data-id="lc" cx="456" cy="346" rx="8" ry="6"/>
+<circle class="hit" data-h="acc" cx="282" cy="268" r="16"/>
+<circle class="hit" data-h="nst" cx="434" cy="272" r="16"/>
+<circle class="hit" data-h="gp" cx="410" cy="306" r="15"/>
+<circle class="hit" data-h="amg" cx="318" cy="322" r="19"/>
+<rect class="hit" data-h="rafe" x="422" y="322" width="20" height="140"/>
+<circle class="hit" data-h="lc" cx="458" cy="346" r="15"/>
+<text class="lb" data-l="cca" x="244" y="161">CCA</text>
+<text class="lb" data-l="cpfvm" x="142" y="260">CPFVM</text>
+<text class="lb" data-l="ams" x="330" y="90">AMS</text>
+<text class="lb" data-l="cd" x="296" y="232">Cd</text>
+<text class="lb" data-l="tal" x="400" y="236">Tál</text>
+<path class="ld" data-l="acc" d="M270 275L256 288"/>
+<text class="lb en" data-l="acc" x="254" y="305">Acc</text>
+<text class="lb st" data-l="nst" x="450" y="283">NST</text>
+<path class="ld" data-l="gp" d="M402 311L390 322"/>
+<text class="lb en" data-l="gp" x="388" y="341">SNr</text>
+<text class="lb" data-l="amg" x="318" y="361">Amg</text>
+<path class="ld" data-l="rafe" d="M426 452L408 462"/>
+<text class="lb en" data-l="rafe" x="404" y="475">Rafe</text>
+<path class="ld" data-l="lc" d="M465 350L484 360"/>
+<text class="lb lbb st" data-l="lc" x="487" y="371">LC</text>
+<text class="lm" x="566" y="420">cerebelo</text>
+</g>
+<g id="arrows"></g>
+</svg>
+<p class="hint">Toque numa estrutura ou na sigla. Contorno tracejado: estrutura profunda, projetada na superfície.</p>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+</section>
+
+<section class="wrap pontes">
+<style>.pontes{padding-block:34px 10px}.pontes h2{font-size:clamp(26px,3.6vw,36px)}.sub{color:var(--mute);margin-top:8px;max-width:64ch}.pontes ol{list-style:none;padding:0;margin:18px 0 0}.pontes li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}.pontes li>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.pontes b{font:600 19px/1.25 var(--serif)}.pontes p{max-width:70ch}@media(max-width:640px){.pontes li{grid-template-columns:minmax(0,1fr)}}</style>
+<h2>Onde o LC entra no TOC</h2>
+<p class="sub">Sete ligações, da mais sólida à lacuna. Hipótese quer dizer inferência a partir de achados separados, não achado direto.</p>
+<ol>
+<li><div><b>Freio motor</b><span class="ev ev-moderada">Moderada</span></div><p>No TOC, a inibição motora é pior no teste stop-signal <a class="rf" href="#r5">[5]</a>. Em voluntários saudáveis, a atomoxetina, que eleva a noradrenalina, melhorou esse freio <a class="rf" href="#r10">[10]</a> e aumentou a ativação do giro frontal inferior direito <a class="rf" href="#r11">[11]</a>. As duas pontas vêm de amostras diferentes.</p></li>
+<li><div><b>Laço de controle cortical</b><span class="ev">Hipótese</span></div><p>Córtex orbitofrontal e cingulado anterior, hiperativos no TOC <a class="rf" href="#r2">[2]</a><a class="rf" href="#r3">[3]</a>, são as principais entradas corticais diretas do LC <a class="rf" href="#r8">[8]</a>. A anatomia é estabelecida; o papel no TOC, não.</p></li>
+<li><div><b>Estresse e hábito</b><span class="ev">Hipótese</span></div><p>Noradrenalina com cortisol tornou o comportamento habitual em pessoas saudáveis <a class="rf" href="#r12">[12]</a>. No TOC, o controle já pende para o hábito <a class="rf" href="#r4">[4]</a>.</p></li>
+<li><div><b>Estresse, pré-frontal e amígdala</b><span class="ev">Hipótese</span></div><p>Noradrenalina alta enfraquece o córtex pré-frontal e fortalece a amígdala <a class="rf" href="#r13">[13]</a>, o que favoreceria medo e resposta automática.</p></li>
+<li><div><b>Hormônio do crescimento</b><span class="ev">Misto</span></div><p>A resposta à clonidina vem embotada no TOC, o que sugere receptores α2 menos sensíveis <a class="rf" href="#r16">[16]</a>. É um estudo antigo, com 9 pacientes.</p></li>
+<li><div><b>Remédios</b><span class="ev ev-contra">Contra</span></div><p>Com fluvoxamina, que age na serotonina, responderam 11 de 21 pacientes; com desipramina, noradrenérgica, 2 de 19 <a class="rf" href="#r14">[14]</a>. A ioimbina, que aumenta a liberação de noradrenalina, não alterou os sintomas <a class="rf" href="#r15">[15]</a>.</p></li>
+<li><div><b>O que falta medir</b><span class="ev">Lacuna</span></div><p>Não encontrei RM do LC sensível à neuromelanina no TOC. O estudo de neuromelanina no TOC que encontrei mediu a dopamina do mesencéfalo <a class="rf" href="#r17">[17]</a>.</p></li>
+</ol>
+</section>
+
+<section class="wrap refs">
+<style>.refs{padding-block:26px 44px}.refs h2{font-size:24px}.refs ol{padding-left:1.5em;font-size:14.5px;margin:12px 0 0}.refs li{margin:6px 0;scroll-margin-top:16px}.refs a{color:var(--b);overflow-wrap:anywhere}.foot{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}.foot+.foot{margin-top:8px}</style>
+<h2>Referências</h2>
+<ol>
+<li id="r1">Shephard E, Stern ER, van den Heuvel OA, Costa DLC, Batistuzzo MC, Godoy PBG, et al. Toward a neurocircuit-based taxonomy to guide treatment of obsessive–compulsive disorder. Mol Psychiatry. 2021;26(9):4583–4604. <a href="https://doi.org/10.1038/s41380-020-01007-8">doi:10.1038/s41380-020-01007-8</a></li>
+<li id="r2">Ahmari SE, Spellman T, Douglass NL, Kheirbek MA, Simpson HB, Deisseroth K, et al. Repeated cortico-striatal stimulation generates persistent OCD-like behavior. Science. 2013;340(6137):1234–1239. <a href="https://doi.org/10.1126/science.1234733">doi:10.1126/science.1234733</a></li>
+<li id="r3">Gehring WJ, Himle J, Nisenson LG. Action-monitoring dysfunction in obsessive-compulsive disorder. Psychol Sci. 2000;11(1):1–6. <a href="https://doi.org/10.1111/1467-9280.00206">doi:10.1111/1467-9280.00206</a></li>
+<li id="r4">Gillan CM, Papmeyer M, Morein-Zamir S, Sahakian BJ, Fineberg NA, Robbins TW, et al. Disruption in the balance between goal-directed behavior and habit learning in obsessive-compulsive disorder. Am J Psychiatry. 2011;168(7):718–726. <a href="https://doi.org/10.1176/appi.ajp.2011.10071062">doi:10.1176/appi.ajp.2011.10071062</a></li>
+<li id="r5">Chamberlain SR, Fineberg NA, Blackwell AD, Robbins TW, Sahakian BJ. Motor inhibition and cognitive flexibility in obsessive-compulsive disorder and trichotillomania. Am J Psychiatry. 2006;163(7):1282. <a href="https://doi.org/10.1176/ajp.2006.163.7.1282">doi:10.1176/ajp.2006.163.7.1282</a></li>
+<li id="r6">Milad MR, Furtak SC, Greenberg JL, Keshaviah A, Im JJ, Falkenstein MJ, et al. Deficits in conditioned fear extinction in obsessive-compulsive disorder and neurobiological changes in the fear circuit. JAMA Psychiatry. 2013;70(6):608–618. <a href="https://doi.org/10.1001/jamapsychiatry.2013.914">doi:10.1001/jamapsychiatry.2013.914</a></li>
+<li id="r7">Mallet L, Polosan M, Jaafari N, Baup N, Welter ML, Fontaine D, et al. Subthalamic nucleus stimulation in severe obsessive-compulsive disorder. N Engl J Med. 2008;359(20):2121–2134. <a href="https://doi.org/10.1056/NEJMoa0708514">doi:10.1056/NEJMoa0708514</a></li>
+<li id="r8">Aston-Jones G, Cohen JD. An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance. Annu Rev Neurosci. 2005;28:403–450. <a href="https://doi.org/10.1146/annurev.neuro.28.061604.135709">doi:10.1146/annurev.neuro.28.061604.135709</a></li>
+<li id="r9">Sara SJ. The locus coeruleus and noradrenergic modulation of cognition. Nat Rev Neurosci. 2009;10(3):211–223. <a href="https://doi.org/10.1038/nrn2573">doi:10.1038/nrn2573</a></li>
+<li id="r10">Chamberlain SR, Müller U, Blackwell AD, Clark L, Robbins TW, Sahakian BJ. Neurochemical modulation of response inhibition and probabilistic learning in humans. Science. 2006;311(5762):861–863. <a href="https://doi.org/10.1126/science.1121218">doi:10.1126/science.1121218</a></li>
+<li id="r11">Chamberlain SR, Hampshire A, Müller U, Rubia K, del Campo N, Craig K, et al. Atomoxetine modulates right inferior frontal activation during inhibitory control: a pharmacological functional magnetic resonance imaging study. Biol Psychiatry. 2009;65(7):550–555. <a href="https://doi.org/10.1016/j.biopsych.2008.10.014">doi:10.1016/j.biopsych.2008.10.014</a></li>
+<li id="r12">Schwabe L, Tegenthoff M, Höffken O, Wolf OT. Concurrent glucocorticoid and noradrenergic activity shifts instrumental behavior from goal-directed to habitual control. J Neurosci. 2010;30(24):8190–8196. <a href="https://doi.org/10.1523/JNEUROSCI.0734-10.2010">doi:10.1523/JNEUROSCI.0734-10.2010</a></li>
+<li id="r13">Arnsten AFT. Stress signalling pathways that impair prefrontal cortex structure and function. Nat Rev Neurosci. 2009;10(6):410–422. <a href="https://doi.org/10.1038/nrn2648">doi:10.1038/nrn2648</a></li>
+<li id="r14">Goodman WK, Price LH, Delgado PL, Palumbo J, Krystal JH, Nagy LM, et al. Specificity of serotonin reuptake inhibitors in the treatment of obsessive-compulsive disorder: comparison of fluvoxamine and desipramine. Arch Gen Psychiatry. 1990;47(6):577–585. <a href="https://doi.org/10.1001/archpsyc.1990.01810180077011">doi:10.1001/archpsyc.1990.01810180077011</a></li>
+<li id="r15">Rasmussen SA, et al. Effects of yohimbine in obsessive compulsive disorder. Psychopharmacology (Berl). 1987;93(3):308–313. <a href="https://doi.org/10.1007/BF00187248">doi:10.1007/BF00187248</a></li>
+<li id="r16">Siever LJ, Insel TR, Jimerson DC, Lake CR, Uhde TW, Aloi J, et al. Growth hormone response to clonidine in obsessive-compulsive patients. Br J Psychiatry. 1983;142:184–187. <a href="https://doi.org/10.1192/bjp.142.2.184">doi:10.1192/bjp.142.2.184</a></li>
+<li id="r17">Pagliaccio D, Wengler K, et al. Probing midbrain dopamine function in pediatric obsessive-compulsive disorder via neuromelanin-sensitive magnetic resonance imaging. Mol Psychiatry. 2023;28:3075–3082. <a href="https://doi.org/10.1038/s41380-023-02105-z">doi:10.1038/s41380-023-02105-z</a></li>
+</ol>
+<p class="foot">Siglas do mapa: Acc, núcleo accumbens; AMS, área motora suplementar e pré-suplementar; Amg, amígdala; CCA, cingulado anterior; Cd, caudado; COF, córtex orbitofrontal; CPFDL e CPFVM, córtex pré-frontal dorsolateral e ventromedial; GFI, giro frontal inferior; GP, globo pálido; LC, locus coeruleus; NST, núcleo subtalâmico; Pt, putâmen; SNr, substância negra reticulada; Tál, tálamo.</p>
+<p class="foot">Material de estudo, não orientação clínica. A página funciona offline. Para outro par de doenças, edite o bloco de dados no início do script.</p>
+</section>
+
+<script>
+{
+/* BLOCO DE DADOS
+   COND: nomes das duas condições comparadas (A e B).
+   S: estruturas. a/b = participa da condição A/B; A e B = textos de cada condição;
+      p = posição no desenho (640 x 520) em cada vista; c = circuitos; r = referências.
+   C: circuitos. v = vista preferida; cor = condição que dá a cor; e = setas [origem, destino, entrada?]. */
+const COND={A:{rot:'No TOC'},B:{rot:'O LC aqui'}};
+const S={
+cpfdl:{n:'Córtex pré-frontal dorsolateral',s:'CPFDL',p:{lat:[175,150]},a:1,b:1,ev:'Hipótese',c:['cdor'],r:[1,13],
+ f:'Memória de trabalho, planejamento e troca de regra.',
+ A:'Estação cortical do circuito cognitivo dorsal, ligado a planejamento e memória de trabalho [1].',
+ B:'O córtex pré-frontal depende de um nível ótimo de noradrenalina: pouca ou muita prejudica a memória de trabalho, e até estresse leve derruba sua função [13]. No TOC, é inferência.'},
+gfi:{n:'Giro frontal inferior (córtex pré-frontal ventrolateral)',s:'GFI',p:{lat:[160,234]},a:1,b:1,ev:'Moderada',c:['cv','par'],r:[1,5,10,11],
+ f:'Frear uma ação já iniciada e redirecionar a atenção. Na inibição de resposta, o lado direito é o mais estudado [11].',
+ A:'Estação do circuito cognitivo ventral, o da inibição de resposta [1]. No TOC, a inibição motora é pior no teste stop-signal [5].',
+ B:'A atomoxetina, que eleva a noradrenalina, melhorou a inibição de resposta em voluntários saudáveis [10] e aumentou a ativação do giro frontal inferior direito [11]. É a ponte mais sólida, embora venha de amostras sem TOC.'},
+cof:{n:'Córtex orbitofrontal lateral',s:'COF',p:{lat:[140,280]},a:1,b:1,ev:'Hipótese',c:['af','laco'],r:[2,8],
+ f:'Avaliar consequências e atualizar o valor das ações quando a situação muda.',
+ A:'A hiperatividade orbitofronto-estriatal é o centro do modelo. Em camundongos, estimular repetidamente a via orbitofrontal → estriado ventromedial gerou autolimpeza repetitiva e persistente, revertida por fluoxetina crônica [2].',
+ B:'Com o cingulado anterior, é a principal entrada cortical direta do LC [8]. Hiperativo, poderia elevar o tônus do LC. Anatomia estabelecida; papel no TOC hipotético.'},
+ams:{n:'Área motora pré-suplementar e suplementar',s:'AMS',p:{lat:[285,80],med:[330,82]},a:1,b:1,ev:'Hipótese',c:['sm','par'],r:[1,10,11],
+ f:'Preparar e encadear movimentos; a parte pré-suplementar também ajuda a interromper ações.',
+ A:'Estação cortical do circuito sensório-motor, ligado a hábitos e às sensações que antecedem as compulsões [1].',
+ B:'Faz parte da rede de parada que a noradrenalina modula [10][11]. O efeito medido foi no giro frontal inferior; aqui é inferência.'},
+cpfvm:{n:'Córtex pré-frontal ventromedial e orbitofrontal medial',s:'CPFVM',p:{med:[142,252]},a:1,b:1,ev:'Hipótese',c:['af','fl','laco'],r:[1,6,8],
+ f:'Valor, segurança e extinção do medo: sinaliza que o perigo passou.',
+ A:'Aparece em dois circuitos: o afetivo, com o accumbens, e o fronto-límbico, com a amígdala [1]. No TOC, a recordação da extinção do medo é prejudicada [6].',
+ B:'A porção orbitofrontal medial integra o córtex orbitofrontal, uma das principais entradas corticais do LC [8]. Papel no TOC hipotético.'},
+cca:{n:'Cingulado anterior dorsal',s:'CCA',p:{med:[250,150]},a:1,b:1,ev:'Hipótese',c:['fl','laco'],r:[3,6,8],
+ f:'Monitorar conflito e erro e sinalizar quando é preciso mudar de estratégia.',
+ A:'No TOC, a negatividade relacionada ao erro (ERN), sinal elétrico desse monitoramento, é maior e acompanha a gravidade dos sintomas [3]. Também participa da expressão do medo condicionado [6].',
+ B:'Com o córtex orbitofrontal, é a principal entrada cortical direta do LC [8]. O LC devolve um ajuste de ganho: modo fásico para focar a tarefa, tônico para desengajar e explorar [8].'},
+cd:{n:'Núcleo caudado',s:'Cd',p:{lat:[262,200],med:[296,224]},a:1,b:0,ev:'Sem evidência',c:['cv','cdor'],r:[1],
+ f:'Escolher ações pelo resultado esperado e aprender com as consequências.',
+ A:'Estação estriatal dos circuitos cognitivos ventral e dorsal [1].',
+ B:'Não encontrei evidência de papel noradrenérgico específico aqui no TOC; no estriado, a modulação mais estudada é a dopaminérgica.'},
+pt:{n:'Putâmen',s:'Pt',p:{lat:[300,238]},a:1,b:0,ev:'Sem evidência',c:['sm'],r:[1,4,12],
+ f:'Rotinas motoras e hábitos.',
+ A:'Estação estriatal do circuito sensório-motor. No TOC, o controle pende para o hábito em vez da ação dirigida a objetivos [4].',
+ B:'Sem evidência noradrenérgica direta aqui. O desvio para o hábito por noradrenalina com cortisol foi medido no comportamento, sem localização no putâmen [12].'},
+acc:{n:'Núcleo accumbens (estriado ventral)',s:'Acc',p:{lat:[240,252],med:[282,268]},a:1,b:0,ev:'Sem evidência',c:['af'],r:[1,2],
+ f:'Valor, motivação e reforço.',
+ A:'Estação estriatal do circuito afetivo [1]. A via orbitofrontal → estriado ventromedial gerou comportamento tipo-TOC em camundongos [2].',
+ B:'Sem evidência noradrenérgica direta no TOC.'},
+gp:{n:'Saída dos núcleos da base: pálido interno e substância negra reticulada',s:'GP (lateral) e SNr (medial)',p:{lat:[348,258],med:[412,306]},a:1,b:0,ev:'Sem evidência',c:['sm','af','cv','cdor','par'],r:[1],
+ f:'Porta de saída dos núcleos da base: libera ou segura o tálamo.',
+ A:'Elo comum de todos os laços córtico-estriado-tálamo-corticais [1].',
+ B:'Sem evidência noradrenérgica direta no TOC.'},
+nst:{n:'Núcleo subtalâmico',s:'NST',p:{lat:[394,262],med:[434,272]},a:1,b:0,ev:'Indireta',c:['par'],r:[7,10,11],
+ f:'Freio rápido da via hiperdireta: recebe do córtex frontal a ordem de parar.',
+ A:'Alvo de estimulação cerebral profunda. Em TOC grave e refratário, a estimulação reduziu os sintomas, com risco substancial de eventos adversos graves [7].',
+ B:'Está na rede de parada que a noradrenalina modula no córtex [10][11]; efeito direto no núcleo não foi demonstrado.'},
+tal:{n:'Tálamo (mediodorsal e ventral anterior)',s:'Tál',p:{lat:[398,226],med:[400,228]},a:1,b:1,ev:'Hipótese',c:['sm','af','cv','cdor','par','laco'],r:[1,9],
+ f:'Fecha os laços: devolve ao córtex o que os núcleos da base selecionaram.',
+ A:'Estação final de todos os laços córtico-estriado-tálamo-corticais [1].',
+ B:'Recebe projeções do LC, que alcança todo o prosencéfalo [9]. Papel no TOC hipotético.'},
+amg:{n:'Amígdala',s:'Amg',p:{lat:[262,324],med:[318,322]},a:1,b:1,ev:'Hipótese',c:['fl','laco'],r:[1,6,13],
+ f:'Detectar ameaça e aprender o medo.',
+ A:'Estação do circuito fronto-límbico [1]. No TOC, a recordação da extinção do medo falha [6].',
+ B:'No estresse, a amígdala ativa o tronco e eleva a noradrenalina; os mesmos eventos que enfraquecem o córtex pré-frontal fortalecem a amígdala [13]. Para o TOC, é hipótese.'},
+lc:{n:'Locus coeruleus',s:'LC',p:{lat:[428,410],med:[456,346]},a:0,b:1,ev:'Misto',c:['laco'],r:[8,9,14,15,16,17],
+ f:'Principal fonte de noradrenalina do encéfalo, com projeções para todo o prosencéfalo, o tronco e o cerebelo [9]. Alterna entre modo fásico, que foca a tarefa, e tônico, que desengaja e busca alternativas [8].',
+ A:'Não é estação dos laços do TOC. Com desipramina, noradrenérgica, responderam 2 de 19 pacientes, contra 11 de 21 com fluvoxamina [14]; a ioimbina não alterou os sintomas [15]. A resposta do hormônio do crescimento à clonidina vem embotada [16].',
+ B:'Modula estações corticais, talâmicas e límbicas dos circuitos. Lacuna: não encontrei RM do LC sensível à neuromelanina no TOC; o estudo de neuromelanina no TOC mediu a dopamina do mesencéfalo [17].'},
+rafe:{n:'Núcleos da rafe (serotonina)',s:'Rafe',p:{med:[432,387]},a:1,b:0,ev:'Não se aplica',c:[],r:[1,2,14],
+ f:'Principal fonte de serotonina do encéfalo.',
+ A:'Os inibidores de recaptação de serotonina são o tratamento farmacológico de primeira linha [1]; a desipramina, noradrenérgica, respondeu em 2 de 19 pacientes [14]. Em camundongos, a fluoxetina crônica reverteu o comportamento tipo-TOC [2].',
+ B:'É o sistema vizinho do LC no tronco, não o LC.'}
+};
+const C={
+sm:{n:'Sensório-motor',v:'lat',cor:'A',ev:'Hipótese',r:[1,4,12],cam:'AMS → putâmen → pálido → tálamo → AMS',
+ e:[['ams','pt'],['pt','gp'],['gp','tal'],['tal','ams']],
+ f:'Hábitos e sequências automáticas [1].',
+ A:'Compulsões que viram rotina: no TOC, o controle pende para o hábito [4], e sensações costumam anteceder as compulsões [1].',
+ B:'Indireto: noradrenalina com cortisol tornou o comportamento habitual em voluntários saudáveis [12]. Ponte inferida.'},
+af:{n:'Afetivo',v:'med',cor:'A',ev:'Hipótese',r:[1,2,8],cam:'COF e CPFVM → accumbens → pálido → tálamo → córtex',
+ e:[['cpfvm','acc'],['cof','acc'],['acc','gp'],['gp','tal'],['tal','cpfvm'],['tal','cof']],
+ f:'Valor, motivação e comportamentos movidos por estímulo e afeto [1].',
+ A:'Estimular repetidamente a via orbitofrontal → estriado ventromedial gera comportamento tipo-TOC em camundongos [2].',
+ B:'Hipótese: o córtex orbitofrontal é entrada direta do LC [8].'},
+cv:{n:'Cognitivo ventral',v:'lat',cor:'A',ev:'Moderada',r:[1,5,10,11],cam:'GFI → caudado → pálido → tálamo → GFI',
+ e:[['gfi','cd'],['cd','gp'],['gp','tal'],['tal','gfi']],
+ f:'Inibição de resposta [1].',
+ A:'No TOC, inibição motora e flexibilidade cognitiva prejudicadas [5].',
+ B:'A atomoxetina melhora a inibição de resposta e ativa o giro frontal inferior direito [10][11].'},
+cdor:{n:'Cognitivo dorsal',v:'lat',cor:'A',ev:'Hipótese',r:[1,13],cam:'CPFDL → caudado → pálido → tálamo → CPFDL',
+ e:[['cpfdl','cd'],['cd','gp'],['gp','tal'],['tal','cpfdl']],
+ f:'Memória de trabalho e planejamento [1].',
+ A:'Ligado aos déficits de planejamento e memória de trabalho do TOC [1].',
+ B:'Hipótese: a noradrenalina em nível ótimo sustenta o córtex pré-frontal, e o estresse o derruba [13].'},
+fl:{n:'Fronto-límbico',v:'med',cor:'A',ev:'Hipótese',r:[1,6,13],cam:'CPFVM ↔ amígdala, com o cingulado anterior',
+ e:[['cpfvm','amg'],['amg','cpfvm'],['cca','amg']],
+ f:'Medo, ameaça e extinção [1].',
+ A:'No TOC, a recordação da extinção do medo é prejudicada [6].',
+ B:'Hipótese: o estresse noradrenérgico fortalece a amígdala e enfraquece o córtex pré-frontal [13].'},
+par:{n:'Rede de parada',v:'lat',cor:'A',ev:'Moderada',r:[5,7,10,11],cam:'GFI e pré-AMS → núcleo subtalâmico → pálido → tálamo',
+ e:[['gfi','nst'],['ams','nst'],['nst','gp'],['gp','tal']],
+ f:'Frear uma ação em curso pela via hiperdireta.',
+ A:'No TOC, a inibição motora é pior [5]; o núcleo subtalâmico é alvo de estimulação profunda [7].',
+ B:'É a ponte mais sólida: a noradrenalina melhora o freio e ativa o giro frontal inferior direito [10][11]. Os achados vêm de amostras sem TOC.'},
+laco:{n:'LC ↔ córtex',v:'med',cor:'B',ev:'Hipótese',r:[2,3,8,9,14,15],cam:'COF e cingulado anterior → LC → córtex, tálamo e amígdala',
+ e:[['cca','lc',1],['cpfvm','lc',1],['cof','lc',1],['lc','tal'],['lc','amg'],['lc','ams'],['lc','gfi'],['lc','cpfdl']],
+ f:'Ajuste de ganho: o córtex avalia a utilidade da tarefa, e o LC foca ou dispersa a atenção [8]. As projeções alcançam todo o prosencéfalo [9].',
+ A:'Córtex orbitofrontal e cingulado, hiperativos no TOC [2][3], são justamente as entradas corticais do LC [8].',
+ B:'Anatomia estabelecida, papel no TOC hipotético. Contra: a desipramina quase não funcionou no TOC [14], e a ioimbina não alterou os sintomas [15].'}
+};
+/* FIM DO BLOCO DE DADOS */
+
+const RR={cpfdl:30,gfi:22,cof:11,ams:15,cpfvm:28,cca:16,cd:15,pt:20,acc:10,gp:10,nst:8,tal:20,amg:12,lc:8,rafe:6};
+const VN={lat:'lateral',med:'medial'};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const card=$('#card'),arrows=$('#arrows');
+const st={v:'lat',m:'tudo',sel:null};
+const RF=t=>t.replace(/\[(\d+)\]/g,'<a class="rf" href="#r$1">[$1]</a>');
+const SL=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
+const PILL=e=>`<span class="ev ev-${SL(e)}">${e}</span>`;
+const REFS=a=>a.length?`<p class="fonte">Referências: ${a.map(n=>`<a href="#r${n}">${n}</a>`).join(', ')}</p>`:'';
+const CHIP=k=>`<button class="chip${C[k].cor==='B'?' b':''}" data-go="${k}">${C[k].n}</button>`;
+
+function drawArrows(){
+ if(!(st.sel&&st.sel.t==='c')){arrows.innerHTML='';return 0}
+ const c=C[st.sel.id];let h='',miss=0;
+ const u=(a,b,r)=>{const x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1;return[a[0]+x/m*r,a[1]+y/m*r]};
+ for(const [x,y,k] of c.e){
+  const p=S[x].p[st.v],q=S[y].p[st.v];
+  if(!p||!q){miss++;continue}
+  const dx=q[0]-p[0],dy=q[1]-p[1],cx=(p[0]+q[0])/2-dy*.2,cy=(p[1]+q[1])/2+dx*.2;
+  const s=u(p,[cx,cy],RR[x]+2),e=u(q,[cx,cy],RR[y]+6);
+  h+=`<path class="ar ${c.cor==='B'?'b':'a'}${k?' in':''}" marker-end="url(#${c.cor==='B'?'mb':'ma'})" d="M${s[0].toFixed(1)} ${s[1].toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}"/>`;
+ }
+ arrows.innerHTML=h;return miss;
+}
+
+function drawCard(miss){
+ const sel=st.sel;let h;
+ if(!sel){
+  h=`<p class="tipo">Resumo</p><h2>Como ler o mapa</h2><p class="lead2">${RF('Os cinco circuitos do TOC são laços córtico-estriado-tálamo-corticais [1]. A rede de parada aparece à parte porque é onde a noradrenalina tem a evidência mais forte. O LC não pertence aos laços; conversa com estações corticais, talâmicas e límbicas.')}</p><h3>Circuitos</h3><ul class="ov">${Object.keys(C).map(k=>`<li>${CHIP(k)}<span class="cam">${C[k].cam}</span></li>`).join('')}</ul><p class="fonte">Toque numa estrutura para ver a função, os circuitos e o papel do LC.</p>`;
+ }else if(sel.t==='s'){
+  const d=S[sel.id];
+  h=`<p class="tipo">Estrutura · vista ${Object.keys(d.p).map(v=>VN[v]).join(' e ')}</p><h2>${d.n}</h2><p class="sig">No mapa: ${d.s}</p><h3>Função</h3><p>${RF(d.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(d.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(d.ev)}</h3><p>${RF(d.B)}</p>${d.c.length?`<h3>Circuitos</h3><div class="bx">${d.c.map(CHIP).join('')}</div>`:''}${REFS(d.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }else{
+  const c=C[sel.id],o=st.v==='lat'?'med':'lat';
+  h=`<p class="tipo">Circuito</p><h2>${c.n}</h2><p class="cam">${c.cam}</p><h3>Função</h3><p>${RF(c.f)}</p><h3 class="ha">${COND.A.rot}</h3><p>${RF(c.A)}</p><h3 class="hb">${COND.B.rot} ${PILL(c.ev)}</h3><p>${RF(c.B)}</p>${miss?`<p class="nota">Parte deste circuito está na vista ${VN[o]}. <button class="lnk" data-view="${o}">Ver vista ${VN[o]}</button></p>`:''}${REFS(c.r)}<button class="lnk" data-home>Voltar ao resumo</button>`;
+ }
+ card.innerHTML=h;
+}
+
+function render(){
+ $('#v-lat').style.display=st.v==='lat'?'':'none';
+ $('#v-med').style.display=st.v==='med'?'':'none';
+ $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.v));
+ $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
+ const cs=st.sel&&st.sel.t==='c'?st.sel.id:null;
+ $$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cs));
+ const nodes=cs?new Set(C[cs].e.flatMap(e=>[e[0],e[1]])):null,on={};
+ for(const k in S){const d=S[k];on[k]=nodes?nodes.has(k):st.m==='tudo'||(st.m==='a'&&!!d.a)||(st.m==='b'&&!!d.b)||(st.m==='ab'&&!!d.a&&!!d.b)}
+ $$('.s').forEach(el=>{const k=el.dataset.id;el.classList.toggle('dim',!on[k]);el.classList.toggle('sel',!!(st.sel&&st.sel.t==='s'&&st.sel.id===k))});
+ $$('[data-l]').forEach(el=>el.classList.toggle('dim',!on[el.dataset.l]));
+ drawCard(drawArrows());
+}
+
+function pick(sel){
+ st.sel=sel;
+ if(sel&&sel.t==='c')st.v=C[sel.id].v;
+ render();
+}
+
+$$('.s').forEach(el=>{
+ const d=S[el.dataset.id];
+ if(d.a)el.dataset.a='';
+ if(d.b)el.dataset.b='';
+ el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',d.n);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick({t:'s',id:el.dataset.id})}});
+});
+$$('.s,.hit,.lb').forEach(el=>el.addEventListener('click',()=>pick({t:'s',id:el.dataset.id||el.dataset.h||el.dataset.l})));
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>{st.v=b.dataset.v;render()}));
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.m=b.dataset.m;if(st.sel&&st.sel.t==='c')st.sel=null;render()}));
+$$('[data-c]').forEach(b=>b.addEventListener('click',()=>pick(st.sel&&st.sel.t==='c'&&st.sel.id===b.dataset.c?null:{t:'c',id:b.dataset.c})));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){
+  pick({t:'c',id:b.dataset.go});
+  const ch=$('.chips'),cb=ch.querySelector(`[data-c="${b.dataset.go}"]`);
+  ch.scrollLeft+=cb.getBoundingClientRect().left-ch.getBoundingClientRect().left-(ch.clientWidth-cb.clientWidth)/2;
+  if(innerWidth<900)$('#map').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+ }
+ else if(b.dataset.view){st.v=b.dataset.view;render()}
+ else if('home' in b.dataset)pick(null);
+});
+if(/\/conjecturas\//i.test(location.pathname))$('#volta').hidden=false;
+render();
+}
+</script>
+</body>
+</html>
